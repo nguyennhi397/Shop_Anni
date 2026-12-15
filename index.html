@@ -77,6 +77,65 @@
     .mobile-menu{display:none}
     @media(max-width:850px){.hero{grid-template-columns:1fr;gap:28px;padding-top:55px}.hero-art,.hero-art img{min-height:330px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.story-inner{grid-template-columns:1fr;gap:30px}.story-mark{min-height:220px}}
     @media(max-width:560px){.nav{padding:13px 16px}.brand{font-size:22px}.navlinks{gap:12px;font-size:9px}.navlinks a:nth-child(2),.navlinks a:nth-child(3){display:none}.nav-cta{padding:8px 10px;font-size:9px}.hero{padding:48px 20px}.hero-art,.hero-art img{min-height:270px}.section{padding:65px 17px}.products{gap:17px 12px}.product h3{font-size:16px}.product-desc{font-size:10px}.story-inner{padding:58px 20px}.story-copy h2{font-size:34px}.contact{padding:65px 20px}}
+
+    /* CHỌN MẪU SẢN PHẨM */
+    .product.has-variants .product-image img{object-fit:contain}
+    .product-image img[hidden],.variant-thumb img[hidden],.order-image img[hidden]{display:none}
+    .image-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;color:var(--muted);font-size:12px;line-height:1.5;background:var(--cream)}
+    .image-fallback[hidden]{display:none}
+    .variant-picker{min-width:0;margin:14px 0 9px;padding:0;border:0}
+    .variant-legend{padding:0;margin-bottom:8px;font-size:11px;font-weight:700;letter-spacing:.02em}
+    .variant-options{display:flex;gap:8px;max-width:100%;overflow-x:auto;padding:3px 3px 10px;scroll-snap-type:x proximity;scrollbar-width:thin}
+    .variant-option{flex:0 0 76px;min-width:0;min-height:44px;padding:3px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink);cursor:pointer;text-align:center;scroll-snap-align:start}
+    .variant-option:hover{border-color:var(--rose)}
+    .variant-option[aria-pressed="true"]{border-color:var(--rose-dark);box-shadow:0 0 0 1px var(--rose-dark);background:var(--cream)}
+    .variant-thumb{position:relative;aspect-ratio:1;background:var(--cream);overflow:hidden;border-radius:2px}
+    .variant-thumb img{display:block;width:100%;height:100%;object-fit:contain}
+    .variant-thumb .image-fallback{font-size:9px;padding:3px}
+    .variant-name{display:block;padding:6px 2px 3px;font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+    .variant-check{position:absolute;right:3px;top:3px;display:none;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--rose-dark);color:#fff;font-size:12px}
+    .variant-option[aria-pressed="true"] .variant-check{display:flex}
+    .variant-selected{min-height:30px;margin:4px 0 0;font-size:11px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+    .variant-selected.is-selected{color:var(--rose-dark)}
+    .product-bottom{flex-wrap:wrap}
+    .product .price{overflow-wrap:anywhere}
+    .product .order-link{min-height:44px;padding:8px 0;border:0;border-bottom:1px solid var(--rose);background:transparent;cursor:pointer;line-height:1.5;text-align:left}
+    .product .order-link:disabled{color:var(--muted);border-color:var(--line);cursor:not-allowed;opacity:.7}
+    .variant-option:focus-visible,.order-link:focus-visible,.filter:focus-visible,.order-dialog button:focus-visible,.order-dialog a:focus-visible,.order-dialog textarea:focus-visible{outline:3px solid var(--rose-dark);outline-offset:3px}
+    body.order-dialog-open{overflow:hidden}
+    .order-dialog{width:min(540px,calc(100% - 32px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:25px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);box-shadow:0 20px 70px #302a2826;overflow-y:auto}
+    .order-dialog::backdrop{background:#302a2870}
+    .order-dialog-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+    .order-dialog h2{font:500 27px/1.25 var(--serif);margin:4px 0 0}
+    .order-close{flex-shrink:0;min-height:44px;min-width:44px;padding:8px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink);font-size:12px;cursor:pointer}
+    .order-summary{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line)}
+    .order-image{position:relative;width:92px;aspect-ratio:1;background:var(--cream);overflow:hidden;border-radius:4px}
+    .order-image img{display:block;width:100%;height:100%;object-fit:contain}
+    .order-summary-copy{min-width:0;overflow-wrap:anywhere}
+    .order-product-name{font:500 19px/1.35 var(--serif);margin:0 0 7px}
+    .order-variant-name,.order-variant-id{font-size:12px;line-height:1.5;margin:3px 0;color:var(--muted)}
+    .order-variant-name[hidden],.order-variant-id[hidden]{display:none}
+    .order-price{display:block;margin-top:6px;font-size:14px}
+    .order-hint{font-size:13px;line-height:1.7;margin:18px 0 12px;color:var(--muted)}
+    .order-message-label{display:block;margin-bottom:7px;font-size:12px;font-weight:700}
+    .order-message{display:block;width:100%;max-width:100%;min-height:158px;padding:12px;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--ink);font:400 13px/1.65 var(--sans);resize:vertical}
+    .order-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .order-actions .button{flex:1 1 180px;min-height:46px;padding:12px 14px;font-size:10px;text-align:center;cursor:pointer}
+    .order-actions .button:disabled{cursor:wait;opacity:.65}
+    .order-feedback{min-height:20px;margin:12px 0 0;font-size:12px;line-height:1.6;color:var(--rose-dark)}
+    @media(max-width:560px){
+      .variant-option{flex-basis:66px}
+      .variant-name{font-size:10px}
+      .product-bottom{align-items:stretch;flex-direction:column;gap:7px}
+      .product .order-link{width:100%;padding:10px 5px;border:1px solid var(--line);border-radius:3px;text-align:center;letter-spacing:.03em}
+      .order-dialog{padding:18px}
+      .order-dialog h2{font-size:23px}
+      .order-summary{grid-template-columns:76px minmax(0,1fr);gap:12px}
+      .order-image{width:76px}
+      .order-message{font-size:16px}
+      .order-actions{flex-direction:column}
+      .order-actions .button{flex:auto;width:100%}
+    }
   </style>
 </head>
 <body>
@@ -203,23 +262,101 @@
       }
     ];
 
-    const money = value => new Intl.NumberFormat("vi-VN").format(value) + "đ";
-    const categories = ["Tất cả", ...new Set(products.map(p => p.category))];
+    const priceFormatter = new Intl.NumberFormat("vi-VN");
+    const money = value => Number.isFinite(value) ? priceFormatter.format(value) + "đ" : "Liên hệ";
+    const categories = ["Tất cả", ...new Set(products.map(product => product.category))];
     const filters = document.getElementById("filters");
     const grid = document.getElementById("productGrid");
+    const selectedVariants = new WeakMap();
+
+    function element(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      return node;
+    }
+
+    function variantsFor(product) {
+      return Array.isArray(product.variants)
+        ? product.variants.filter(variant => variant && typeof variant === "object")
+        : [];
+    }
+
+    function nameOfVariant(variant, index) {
+      return variant.name ? String(variant.name) : "Mẫu " + (index + 1);
+    }
+
+    function priceOf(product, variant) {
+      const rawPrice = variant && variant.price != null ? variant.price : product.price;
+      if (rawPrice === "" || rawPrice == null) return null;
+      const price = Number(rawPrice);
+      return Number.isFinite(price) && price >= 0 ? price : null;
+    }
+
+    function priceRange(product, variants) {
+      const prices = variants.map(variant => priceOf(product, variant)).filter(Number.isFinite);
+      if (!prices.length) return money(priceOf(product, null));
+      const lowest = Math.min(...prices);
+      const highest = Math.max(...prices);
+      return lowest === highest ? money(lowest) : money(lowest) + " – " + money(highest);
+    }
+
+    function selectionFor(product, variants) {
+      if (variants.length === 1) return variants[0];
+      const selected = selectedVariants.get(product);
+      return variants.includes(selected) ? selected : null;
+    }
+
+    // Khi ảnh thiếu hoặc hỏng, hiện thông báo thay vì ảnh của mẫu khác.
+    function imageFrame(className, lazy = true) {
+      const frame = element("div", className);
+      const fallback = element("span", "image-fallback", "Ảnh đang cập nhật");
+      frame.append(fallback);
+      let currentImage = null;
+
+      function set(source, alt) {
+        if (currentImage) currentImage.remove();
+        const image = element("img");
+        currentImage = image;
+        image.alt = alt || "";
+        image.decoding = "async";
+        image.loading = lazy ? "lazy" : "eager";
+        fallback.hidden = Boolean(source);
+        image.hidden = !source;
+        frame.prepend(image);
+        image.addEventListener("load", () => {
+          if (currentImage !== image) return;
+          image.hidden = false;
+          fallback.hidden = true;
+        });
+        image.addEventListener("error", () => {
+          if (currentImage !== image) return;
+          image.hidden = true;
+          fallback.hidden = false;
+        });
+        if (source) image.src = String(source);
+      }
+
+      return { frame, set };
+    }
 
     function renderFilters(active = "Tất cả") {
-      filters.innerHTML = "";
+      filters.replaceChildren();
       categories.forEach(category => {
-        const button = document.createElement("button");
-        button.className = "filter" + (category === active ? " active" : "");
-        button.textContent = category;
+        const button = element("button", "filter", category);
         button.type = "button";
+        button.classList.toggle("active", category === active);
+        button.setAttribute("aria-pressed", String(category === active));
         button.addEventListener("click", () => {
-          renderFilters(category);
+          // Giữ nguyên nút đang được focus khi đổi danh mục.
+          Array.from(filters.children).forEach(filterButton => {
+            const isActive = filterButton === button;
+            filterButton.classList.toggle("active", isActive);
+            filterButton.setAttribute("aria-pressed", String(isActive));
+          });
           renderProducts(category);
         });
-        filters.appendChild(button);
+        filters.append(button);
       });
     }
 
@@ -227,39 +364,219 @@
       const visible = category === "Tất cả"
         ? products
         : products.filter(product => product.category === category);
-
-      grid.innerHTML = "";
+      grid.replaceChildren();
       if (!visible.length) {
-        grid.innerHTML = '<div class="empty">Danh mục này hiện chưa có sản phẩm.</div>';
+        grid.append(element("div", "empty", "Danh mục này hiện chưa có sản phẩm."));
         return;
       }
 
       visible.forEach(product => {
-        const card = document.createElement("article");
-        card.className = "product";
-        const message = encodeURIComponent(
-          `Chào Shop Anni, mình muốn hỏi và đặt sản phẩm: ${product.name} – ${money(product.price)}.`
+        const variants = variantsFor(product);
+        const hasVariants = variants.length > 0;
+        const productIndex = products.indexOf(product);
+        const card = element("article", "product" + (hasVariants ? " has-variants" : ""));
+        const mainImage = imageFrame("product-image");
+        if (product.tag) mainImage.frame.append(element("span", "product-tag", product.tag));
+        const info = element("div", "product-info");
+        const title = element("h3", "", product.name);
+        title.id = "product-title-" + productIndex;
+        card.setAttribute("aria-labelledby", title.id);
+        info.append(
+          element("div", "product-category", product.category),
+          title,
+          element("p", "product-desc", product.description)
         );
-        const orderUrl = messengerLink + "?ref=" + encodeURIComponent(product.name);
-        card.innerHTML = `
-          <div class="product-image">
-            <img src="${product.image}" alt="${product.name}" loading="lazy">
-            <span class="product-tag">${product.tag}</span>
-          </div>
-          <div class="product-info">
-            <div class="product-category">${product.category}</div>
-            <h3>${product.name}</h3>
-            <p class="product-desc">${product.description}</p>
-            <div class="product-bottom">
-              <span class="price">${money(product.price)}</span>
-              <a class="order-link" href="${orderUrl}" target="_blank" rel="noopener"
-                 aria-label="Nhắn tin đặt ${product.name}">Đặt hàng ↗</a>
-            </div>
-          </div>`;
-        grid.appendChild(card);
+
+        const price = element("span", "price");
+        price.setAttribute("aria-live", "polite");
+        const orderButton = element("button", "order-link");
+        orderButton.type = "button";
+        const selectedLabel = element("p", "variant-selected");
+        selectedLabel.id = "variant-selected-" + productIndex;
+        selectedLabel.setAttribute("aria-live", "polite");
+        const optionButtons = [];
+
+        if (hasVariants) {
+          const picker = element("fieldset", "variant-picker");
+          picker.append(element("legend", "variant-legend", "Chọn mẫu (" + variants.length + ")"));
+          const options = element("div", "variant-options");
+          variants.forEach((variant, index) => {
+            const name = nameOfVariant(variant, index);
+            const button = element("button", "variant-option");
+            button.type = "button";
+            button.dataset.variantIndex = String(index);
+            button.setAttribute("aria-pressed", "false");
+            button.setAttribute("aria-label", name + " – " + money(priceOf(product, variant)));
+            const thumb = imageFrame("variant-thumb");
+            thumb.set(variant.image, "");
+            const check = element("span", "variant-check", "✓");
+            check.setAttribute("aria-hidden", "true");
+            thumb.frame.append(check);
+            button.append(thumb.frame, element("span", "variant-name", name));
+            button.addEventListener("click", () => {
+              selectedVariants.set(product, variant);
+              updateCard();
+            });
+            optionButtons.push(button);
+            options.append(button);
+          });
+          picker.append(options, selectedLabel);
+          info.append(picker);
+          orderButton.setAttribute("aria-describedby", selectedLabel.id);
+        }
+
+        function updateCard() {
+          const selected = selectionFor(product, variants);
+          const canOrder = !hasVariants || Boolean(selected);
+          const selectedName = selected ? nameOfVariant(selected, variants.indexOf(selected)) : "";
+          mainImage.set(
+            selected ? selected.image : product.image,
+            product.name + (selected ? " – " + selectedName : "")
+          );
+          price.textContent = hasVariants && !selected
+            ? priceRange(product, variants)
+            : money(priceOf(product, selected));
+          orderButton.disabled = !canOrder;
+          orderButton.textContent = !canOrder ? "Chọn mẫu trước" : hasVariants ? "Đặt mẫu này" : "Đặt hàng";
+          orderButton.setAttribute(
+            "aria-label",
+            canOrder ? "Đặt " + product.name + (selected ? " – " + selectedName : "") : "Chọn mẫu trước khi đặt " + product.name
+          );
+          if (hasVariants) {
+            selectedLabel.textContent = selected ? "Đã chọn: " + selectedName : "Bấm ảnh để chọn một mẫu.";
+            selectedLabel.classList.toggle("is-selected", Boolean(selected));
+            optionButtons.forEach((button, index) => {
+              button.setAttribute("aria-pressed", String(variants[index] === selected));
+            });
+          }
+        }
+
+        orderButton.addEventListener("click", () => {
+          const selected = selectionFor(product, variants);
+          if (hasVariants && !selected) return;
+          orderDialog.show(product, selected, variants, orderButton);
+        });
+        const bottom = element("div", "product-bottom");
+        bottom.append(price, orderButton);
+        info.append(bottom);
+        card.append(mainImage.frame, info);
+        grid.append(card);
+        updateCard();
       });
     }
 
+    function createOrderDialog() {
+      const dialog = element("dialog", "order-dialog");
+      dialog.id = "orderDialog";
+      dialog.setAttribute("aria-labelledby", "orderDialogTitle");
+      dialog.setAttribute("aria-describedby", "orderDialogHint");
+      const heading = element("h2", "", "Thông tin đặt hàng");
+      heading.id = "orderDialogTitle";
+      const closeButton = element("button", "order-close", "Đóng ×");
+      closeButton.type = "button";
+      closeButton.setAttribute("aria-label", "Đóng thông tin đặt hàng");
+      closeButton.autofocus = true;
+      const header = element("div", "order-dialog-header");
+      header.append(heading, closeButton);
+      const photo = imageFrame("order-image", false);
+      const productName = element("h3", "order-product-name");
+      const variantName = element("p", "order-variant-name");
+      const variantId = element("p", "order-variant-id");
+      const orderPrice = element("strong", "order-price");
+      const summaryCopy = element("div", "order-summary-copy");
+      summaryCopy.append(productName, variantName, variantId, orderPrice);
+      const summary = element("div", "order-summary");
+      summary.append(photo.frame, summaryCopy);
+      const hint = element("p", "order-hint", "Sao chép nội dung bên dưới, mở Facebook rồi dán vào tin nhắn gửi Anni.");
+      hint.id = "orderDialogHint";
+      const label = element("label", "order-message-label", "Nội dung gửi shop");
+      label.htmlFor = "orderMessage";
+      const message = element("textarea", "order-message");
+      message.id = "orderMessage";
+      message.readOnly = true;
+      message.rows = 6;
+      message.spellcheck = false;
+      const copyButton = element("button", "button", "Sao chép nội dung");
+      copyButton.type = "button";
+      const facebookLink = element("a", "button button-outline", "Mở Facebook để gửi");
+      facebookLink.href = messengerLink;
+      facebookLink.target = "_blank";
+      facebookLink.rel = "noopener noreferrer";
+      const actions = element("div", "order-actions");
+      actions.append(copyButton, facebookLink);
+      const feedback = element("p", "order-feedback");
+      feedback.setAttribute("role", "status");
+      feedback.setAttribute("aria-live", "polite");
+      dialog.append(header, summary, hint, label, message, actions, feedback);
+      document.body.append(dialog);
+      let opener = null;
+      let orderVersion = 0;
+
+      closeButton.addEventListener("click", () => dialog.close());
+      dialog.addEventListener("close", () => {
+        orderVersion += 1;
+        document.body.classList.remove("order-dialog-open");
+        if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+      });
+      dialog.addEventListener("click", event => {
+        if (event.target !== dialog) return;
+        const bounds = dialog.getBoundingClientRect();
+        const outside = event.clientX < bounds.left || event.clientX > bounds.right
+          || event.clientY < bounds.top || event.clientY > bounds.bottom;
+        if (outside) dialog.close();
+      });
+      copyButton.addEventListener("click", async () => {
+        const version = orderVersion;
+        copyButton.disabled = true;
+        try {
+          if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
+          await navigator.clipboard.writeText(message.value);
+          if (version !== orderVersion || !dialog.open) return;
+          copyButton.textContent = "Đã sao chép";
+          feedback.textContent = "Đã sao chép. Mở Facebook rồi dán nội dung vào tin nhắn để gửi cho Anni.";
+        } catch {
+          if (version !== orderVersion || !dialog.open) return;
+          message.focus();
+          message.select();
+          message.setSelectionRange(0, message.value.length);
+          feedback.textContent = "Nội dung đã được chọn. Nhấn Ctrl+C (Windows), ⌘C (Mac), hoặc chạm và giữ để sao chép; sau đó dán vào Facebook.";
+        } finally {
+          if (version === orderVersion) copyButton.disabled = false;
+        }
+      });
+
+      function show(product, selected, variants, trigger) {
+        opener = trigger;
+        orderVersion += 1;
+        const selectedName = selected ? nameOfVariant(selected, variants.indexOf(selected)) : "";
+        const hasId = selected && selected.id !== undefined && selected.id !== null && String(selected.id) !== "";
+        productName.textContent = product.name;
+        variantName.textContent = selected ? "Mẫu: " + selectedName : "";
+        variantName.hidden = !selected;
+        variantId.textContent = hasId ? "Mã mẫu: " + selected.id : "";
+        variantId.hidden = !hasId;
+        orderPrice.textContent = money(priceOf(product, selected));
+        photo.set(selected ? selected.image : product.image, product.name + (selected ? " – " + selectedName : ""));
+        const lines = [
+          "Chào Shop Anni, mình muốn hỏi và đặt:",
+          "Sản phẩm: " + product.name
+        ];
+        if (selected) lines.push("Mẫu: " + selectedName);
+        if (hasId) lines.push("Mã mẫu: " + selected.id);
+        lines.push("Giá: " + money(priceOf(product, selected)));
+        lines.push("Shop kiểm tra giúp mình còn hàng không nhé.");
+        message.value = lines.join("\n");
+        feedback.textContent = "";
+        copyButton.textContent = "Sao chép nội dung";
+        copyButton.disabled = false;
+        document.body.classList.add("order-dialog-open");
+        dialog.showModal();
+      }
+
+      return { show };
+    }
+
+    const orderDialog = createOrderDialog();
     document.getElementById("contactOrder").href = messengerLink;
     document.getElementById("navOrder").href = messengerLink;
     document.getElementById("year").textContent = new Date().getFullYear();
