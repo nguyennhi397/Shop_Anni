@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shop Anni – phụ kiện tóc xinh xắn, tinh tế và nữ tính.">
+  <meta name="theme-color" content="#f8f3f0">
+  <title>Shop Anni | Korean Hair Accessories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#302a28; --muted:#817570; --rose:#b78382; --rose-dark:#966665;
+      --cream:#f8f3f0; --paper:#fffdfb; --line:#e9dfda; --sage:#dce3d9;
+      --serif:"Playfair Display",Georgia,serif; --sans:"DM Sans",Arial,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .announcement{background:var(--ink);color:#fff;text-align:center;padding:8px 14px;font-size:11px;letter-spacing:.13em}
+    header{background:rgba(255,253,251,.94);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+    .nav{max-width:1160px;margin:auto;padding:17px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-family:var(--serif);font-size:27px;letter-spacing:.12em;white-space:nowrap}
+    .brand span{color:var(--rose)}
+    .navlinks{display:flex;align-items:center;gap:28px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#655b56}
+    .navlinks a:hover{color:var(--rose-dark)}
+    .nav-cta{border:1px solid var(--ink);padding:10px 16px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+    .hero{background:var(--cream);min-height:530px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:45px;padding:65px max(7vw,24px)}
+    .eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--rose-dark);font-weight:700}
+    h1,h2,h3,p{margin-top:0}
+    h1{font:500 clamp(42px,6vw,74px)/1.08 var(--serif);letter-spacing:-.035em;margin:17px 0 20px;max-width:600px}
+    .hero-copy p{max-width:430px;color:var(--muted);font-size:14px;line-height:1.9}
+    .button{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;padding:14px 23px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;border:1px solid var(--ink);transition:.2s}
+    .button:hover{background:var(--rose-dark);border-color:var(--rose-dark);transform:translateY(-2px)}
+    .button-outline{background:transparent;color:var(--ink)}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .hero-art{min-height:390px;position:relative;background:#e8dcd5;overflow:hidden}
+    .hero-art img{width:100%;height:100%;min-height:390px;object-fit:cover;display:block}
+    .hero-note{position:absolute;bottom:18px;left:18px;background:rgba(255,253,251,.91);padding:13px 17px;font:italic 15px var(--serif)}
+    .section{max-width:1160px;margin:auto;padding:88px 24px}
+    .section-head{text-align:center;margin-bottom:36px}
+    .section-head h2{font:500 clamp(32px,4vw,46px)/1.2 var(--serif);margin:10px 0}
+    .section-head p{font-size:13px;color:var(--muted);margin:0}
+    .filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:0 0 32px}
+    .filter{border:1px solid var(--line);background:transparent;padding:9px 17px;font-size:11px;letter-spacing:.06em;color:var(--muted);cursor:pointer}
+    .filter.active,.filter:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+    .products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+    .product{min-width:0}
+    .product-image{position:relative;background:var(--cream);aspect-ratio:4/5;overflow:hidden}
+    .product-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}
+    .product:hover .product-image img{transform:scale(1.045)}
+    .product-tag{position:absolute;top:12px;left:12px;background:rgba(255,253,251,.92);padding:6px 9px;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+    .product-info{padding:14px 1px 0}
+    .product-category{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose-dark)}
+    .product h3{font:500 18px var(--serif);margin:5px 0}
+    .product-desc{font-size:11px;color:var(--muted);min-height:35px;margin:0 0 9px}
+    .product-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .price{font-size:13px;font-weight:700}
+    .order-link{font-size:10px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--rose);padding-bottom:3px;color:var(--rose-dark)}
+    .empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted)}
+    .story{background:var(--cream)}
+    .story-inner{max-width:1000px;margin:auto;padding:75px 24px;display:grid;grid-template-columns:.8fr 1.2fr;gap:65px;align-items:center}
+    .story-mark{background:#e7d9d2;min-height:300px;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px}
+    .story-mark span{font:italic 44px var(--serif);color:#8e6c66}
+    .story-copy h2{font:500 42px var(--serif);margin:12px 0}
+    .story-copy p{font-size:13px;color:var(--muted);line-height:2}
+    .contact{text-align:center;padding:85px 24px}
+    .contact h2{font:500 clamp(34px,4vw,48px) var(--serif);margin:12px 0}
+    .contact p{color:var(--muted);font-size:13px;max-width:500px;margin:0 auto 24px}
+    footer{background:#302a28;color:#f8f3f0;padding:28px 24px}
+    .footer-inner{max-width:1160px;margin:auto;display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}
+    footer .brand{font-size:21px}
+    footer small{color:#c9bbb4;font-size:10px;letter-spacing:.05em}
+    .mobile-menu{display:none}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:28px;padding-top:55px}.hero-art,.hero-art img{min-height:330px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.story-inner{grid-template-columns:1fr;gap:30px}.story-mark{min-height:220px}}
+    @media(max-width:560px){.nav{padding:13px 16px}.brand{font-size:22px}.navlinks{gap:12px;font-size:9px}.navlinks a:nth-child(2),.navlinks a:nth-child(3){display:none}.nav-cta{padding:8px 10px;font-size:9px}.hero{padding:48px 20px}.hero-art,.hero-art img{min-height:270px}.section{padding:65px 17px}.products{gap:17px 12px}.product h3{font-size:16px}.product-desc{font-size:10px}.story-inner{padding:58px 20px}.story-copy h2{font-size:34px}.contact{padding:65px 20px}}
+  </style>
+</head>
+<body>
+  <div class="announcement">A LITTLE DETAIL, A LOVELY DIFFERENCE · SHOP ANNI</div>
+  <header>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a class="brand" href="#home">SHOP <span>ANNI</span></a>
+      <div class="navlinks">
+        <a href="#home">Trang chủ</a><a href="#products">Sản phẩm</a><a href="#about">Về Anni</a>
+      </div>
+      <a class="nav-cta" id="navOrder" href="#contact">Đặt hàng</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">Korean-inspired hair accessories</div>
+        <h1>Nhẹ nhàng trong từng chi tiết.</h1>
+        <p>Những món phụ kiện tóc nhỏ xinh, được chọn lựa để hoàn thiện vẻ đáng yêu và phong cách riêng của bạn mỗi ngày.</p>
+        <div class="hero-actions">
+          <a class="button" href="#products">Khám phá sản phẩm</a>
+          <a class="button button-outline" href="#about">Câu chuyện Anni</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=85" alt="Phong cách thời trang nữ nhẹ nhàng">
+        <div class="hero-note">Little things, lovely days.</div>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="section-head">
+        <div class="eyebrow">The Anni edit</div>
+        <h2>Chọn món nàng yêu</h2>
+        <p>Khám phá những thiết kế xinh xắn từ Shop Anni.</p>
+      </div>
+      <div class="filters" id="filters" aria-label="Lọc danh mục sản phẩm"></div>
+      <div class="products" id="productGrid"></div>
+    </section>
+
+    <section class="story" id="about">
+      <div class="story-inner">
+        <div class="story-mark"><span>Simple<br>is lovely.</span></div>
+        <div class="story-copy">
+          <div class="eyebrow">A note from Anni</div>
+          <h2>Một chút xinh xắn mỗi ngày.</h2>
+          <p>Shop Anni tin rằng một món phụ kiện nhỏ cũng có thể làm ngày thường trở nên đặc biệt hơn. Anni mang đến những mẫu kẹp tóc và phụ kiện được lựa chọn với tinh thần nhẹ nhàng, nữ tính, dễ phối hợp và gần gũi.</p>
+          <p>Cảm ơn bạn đã ghé thăm và ủng hộ Shop Anni.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="eyebrow">Let's say hello</div>
+      <h2>Nàng cần Anni tư vấn?</h2>
+      <p>Nhắn tin cho Shop Anni để hỏi mẫu, kiểm tra tình trạng sản phẩm và đặt hàng nhé.</p>
+      <a class="button" id="contactOrder" href="#" target="_blank" rel="noopener">Nhắn tin đặt hàng</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <a class="brand" href="#home">SHOP <span style="color:#d4a5a0">ANNI</span></a>
+      <small>© <span id="year"></span> SHOP ANNI · MADE WITH LOVE</small>
+      <small>Korean-inspired hair accessories</small>
+    </div>
+  </footer>
+
+  <script>
+    /*
+      HƯỚNG DẪN CHỈNH SỬA:
+      1) Thay YOUR_PAGE bằng username/trang Facebook của Shop Anni ở dòng messengerLink.
+      2) Sửa tên, mô tả, giá, danh mục và ảnh trong mảng products bên dưới.
+      3) Giá mẫu hiện tại chỉ để minh họa. Hãy thay bằng giá bán thực tế.
+      4) Ảnh có thể dùng link ảnh công khai hoặc ảnh đã tải lên dịch vụ lưu trữ ảnh.
+    */
+    const messengerLink = "https://m.me/YOUR_PAGE";
+
+    const products = [
+      {
+        name: "Bunny Handmade",
+        category: "Kẹp handmade",
+        description: "Kẹp thỏ thủ công xinh xắn.",
+        price: 35000,
+        tag: "Handmade",
+        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=85"
+      },
+      {
+        name: "Nơ Satin Dịu Dàng",
+        category: "Kẹp nơ",
+        description: "Điểm nhấn mềm mại, nữ tính.",
+        price: 25000,
+        tag: "Lovely",
+        image: "https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=800&q=85"
+      },
+      {
+        name: "Kẹp Càng Cua Mini",
+        category: "Kẹp càng cua",
+        description: "Nhỏ gọn, tiện dụng hằng ngày.",
+        price: 20000,
+        tag: "Daily",
+        image: "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=800&q=85"
+      },
+      {
+        name: "Set Phụ Kiện Anni",
+        category: "Set phụ kiện",
+        description: "Dễ phối, thích hợp làm quà tặng.",
+        price: 59000,
+        tag: "Gift idea",
+        image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=85"
+      }
+    ];
+
+    const money = value => new Intl.NumberFormat("vi-VN").format(value) + "đ";
+    const categories = ["Tất cả", ...new Set(products.map(p => p.category))];
+    const filters = document.getElementById("filters");
+    const grid = document.getElementById("productGrid");
+
+    function renderFilters(active = "Tất cả") {
+      filters.innerHTML = "";
+      categories.forEach(category => {
+        const button = document.createElement("button");
+        button.className = "filter" + (category === active ? " active" : "");
+        button.textContent = category;
+        button.type = "button";
+        button.addEventListener("click", () => {
+          renderFilters(category);
+          renderProducts(category);
+        });
+        filters.appendChild(button);
+      });
+    }
+
+    function renderProducts(category = "Tất cả") {
+      const visible = category === "Tất cả"
+        ? products
+        : products.filter(product => product.category === category);
+
+      grid.innerHTML = "";
+      if (!visible.length) {
+        grid.innerHTML = '<div class="empty">Danh mục này hiện chưa có sản phẩm.</div>';
+        return;
+      }
+
+      visible.forEach(product => {
+        const card = document.createElement("article");
+        card.className = "product";
+        const message = encodeURIComponent(
+          `Chào Shop Anni, mình muốn hỏi và đặt sản phẩm: ${product.name} – ${money(product.price)}.`
+        );
+        const orderUrl = messengerLink + "?ref=" + encodeURIComponent(product.name);
+        card.innerHTML = `
+          <div class="product-image">
+            <img src="${product.image}" alt="${product.name}" loading="lazy">
+            <span class="product-tag">${product.tag}</span>
+          </div>
+          <div class="product-info">
+            <div class="product-category">${product.category}</div>
+            <h3>${product.name}</h3>
+            <p class="product-desc">${product.description}</p>
+            <div class="product-bottom">
+              <span class="price">${money(product.price)}</span>
+              <a class="order-link" href="${orderUrl}" target="_blank" rel="noopener"
+                 aria-label="Nhắn tin đặt ${product.name}">Đặt hàng ↗</a>
+            </div>
+          </div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("contactOrder").href = messengerLink;
+    document.getElementById("navOrder").href = messengerLink;
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderFilters();
+    renderProducts();
+  </script>
+</body>
+</html>
