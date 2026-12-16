@@ -255,6 +255,19 @@
       .nav .navlinks{order:3;flex:0 0 100%;justify-content:center}
       .nav-cart{margin-left:auto}
     }
+    /* TỒN KHO: nhãn ở mép dưới ảnh, không che thẻ sản phẩm hoặc dấu chọn mẫu. */
+    .stock-badge{position:absolute;z-index:2;left:50%;bottom:12px;transform:translateX(-50%);max-width:calc(100% - 16px);padding:7px 12px;border-radius:4px;background:var(--ink);color:#fff;font-size:11px;font-weight:700;line-height:1.35;letter-spacing:.06em;text-align:center;white-space:nowrap;pointer-events:none}
+    .is-sold-out>img{opacity:.6}
+    .detail-image .stock-badge{bottom:18px;padding:9px 16px;font-size:13px}
+    .variant-thumb .stock-badge{left:2px;right:2px;bottom:2px;max-width:none;transform:none;padding:3px 2px;border-radius:2px;font-size:8px;line-height:1.2;letter-spacing:0;white-space:normal}
+    .product-stock,.variant-stock,.detail-stock,.detail-cart-allowance,.cart-item-stock{color:var(--rose-dark);font-size:12px;line-height:1.65;overflow-wrap:anywhere}
+    .product-stock{margin:0 0 6px;font-weight:600}
+    .variant-stock{display:block;margin-top:4px;font-size:11px}
+    .detail-stock{margin:15px 0 0;font-weight:600}
+    .detail-cart-allowance{margin:5px 0 0;font-size:12px;color:var(--muted)}
+    .cart-item-stock{margin:7px 0 0;font-size:11px}
+    .quantity-input:disabled{background:var(--cream);color:var(--muted);cursor:not-allowed}
+    @media(max-width:560px){.variant-thumb .stock-badge{padding:4px;font-size:10px}}
   </style>
 </head>
 <body>
@@ -356,6 +369,13 @@
       Giỏ luôn ghi cả mã sản phẩm và mã mẫu. Đổi thứ tự mẫu không đổi món trong giỏ.
       Sửa price của từng mẫu để đặt giá riêng; nếu bỏ price, mẫu dùng giá sản phẩm.
       Giữa hai mẫu liên tiếp trong variants phải có dấu phẩy: }, rồi mới tới mẫu kế tiếp.
+
+      stock là số lượng tồn do bạn tự cập nhật: null hoặc bỏ stock = chưa nhập giới hạn;
+      số nguyên không âm = số lượng thực tế, stock: 0 = HẾT HÀNG.
+      Với sản phẩm có variants, sửa stock trong đúng mẫu; không dùng tồn tổng của sản phẩm.
+      Với sản phẩm không có variants, sửa stock ngay trong sản phẩm đó.
+      Giá trị stock không đúng kiểu số nguyên được xem như chưa nhập giới hạn.
+      Thêm vào giỏ hoặc sao chép đơn không tự trừ tồn; hãy sửa stock sau khi chốt bán.
     */
     const products = [
       {
@@ -370,42 +390,49 @@
         variants: [
           {
             id: "CTGS01",
+            stock: null,
             name: "Ông già Noel",
             price: 30000,
             image: "O1CN01T36MfeuQl5K2R3rs_!!2219017205741-0-cib.jpg"
           },
           {
             id: "CTGS02",
+            stock: null,
             name: "Tuần lộc",
             price: 30000,
             image: "O1CN01TQCpjDLqpyC2R3rs_!!2219017205741-0-cib.jpg"
           },
           {
             id: "CTGS03",
+            stock: null,
             name: "Chú cún tuyết",
             price: 33000,
             image: "O1CN01w2qhp0UzqLB2R3rs_!!2219017205741-0-cib.jpg"
           },
            {
             id: "CTGS04",
+            stock: null,
             name: "Chiếc tất xanh",
             price: 30000,
             image: "O1CN01QoHbGp2KzeL2R3rs_!!2219017205741-0-cib.jpg"
           },
           {
             id: "CTGS05",
+            stock: null,
             name: "Chiếc tất đỏ",
             price: 30000,
             image: "O1CN01tMC04wPZ3GC2R3rs_!!2219017205741-0-cib.jpg"
           },
           {
             id: "CTGS06",
+            stock: null,
             name: "Ngôi nhà",
             price: 30000,
             image: "O1CN018u0JCmkZ47I2R3rs_!!2219017205741-0-cib.jpg"
           },
           {
             id: "CTGS07",
+            stock: null,
             name: "Cây kẹo",
             price: 33000,
             image: "O1CN01pyG77JRwatH2R3rs_!!2219017205741-0-cib.jpg"
@@ -415,6 +442,7 @@
       {
         id: "kep-toc-bunny-giang-sinh",
         sku: "AN002",
+        stock: null,
         name: "Kẹp tóc Bunny Giáng Sinh",
         category: "Kẹp tóc",
         description: "Kẹp tóc thủ công xinh xắn.",
@@ -425,6 +453,7 @@
       {
         id: "kep-toc-giang-sinh",
         sku: "AN003",
+        stock: null,
         name: "Kẹp tóc Giáng Sinh",
         category: "Kẹp tóc",
         description: "Giáng sinh thêm xinh",
@@ -435,6 +464,7 @@
       {
         id: "bang-do-luoi-len",
         sku: "AN004",
+        stock: null,
         name: "Băng đô họa tiết lưới len",
         category: "Băng đô",
         description: "Dễ phối, thanh lịch.",
@@ -468,6 +498,23 @@
       return variant.name ? String(variant.name) : "Mẫu " + (index + 1);
     }
 
+    function stockOf(product, variant = null) {
+      // Mỗi mẫu có tồn riêng; tuyệt đối không dùng tồn của sản phẩm cha cho mẫu.
+      const item = variantsFor(product).length ? variant : product;
+      const stock = item && item.stock;
+      return Number.isSafeInteger(stock) && stock >= 0 ? stock : null;
+    }
+
+    function stockLimit(product, variant = null) {
+      const stock = stockOf(product, variant);
+      return stock === null ? MAX_CART_QUANTITY : Math.min(stock, MAX_CART_QUANTITY);
+    }
+
+    function productSoldOut(product) {
+      const variants = variantsFor(product);
+      return variants.length ? variants.every(variant => stockOf(product, variant) === 0) : stockOf(product) === 0;
+    }
+
     function priceOf(product, variant) {
       // Bỏ thuộc tính price của mẫu để dùng giá sản phẩm; null hoặc chuỗi rỗng là cần báo giá.
       const rawPrice = variant && Object.prototype.hasOwnProperty.call(variant, "price") ? variant.price : product.price;
@@ -495,8 +542,16 @@
     function imageFrame(className, lazy = true) {
       const frame = element("div", className);
       const fallback = element("span", "image-fallback", "Ảnh đang cập nhật");
-      frame.append(fallback);
+      const stockBadge = element("span", "stock-badge", "HẾT HÀNG");
+      stockBadge.hidden = true;
+      stockBadge.setAttribute("aria-hidden", "true");
+      frame.append(fallback, stockBadge);
       let currentImage = null;
+
+      function setSoldOut(soldOut) {
+        stockBadge.hidden = !soldOut;
+        frame.classList.toggle("is-sold-out", soldOut);
+      }
 
       function set(source, alt) {
         if (currentImage) currentImage.remove();
@@ -521,7 +576,7 @@
         if (source) image.src = String(source);
       }
 
-      return { frame, set };
+      return { frame, set, setSoldOut };
     }
 
     // Mỗi liên kết mở lại cùng file HTML với ?product=..., không dùng cửa sổ chi tiết.
@@ -602,6 +657,8 @@
         link.href = productUrl(product);
         const photo = imageFrame("product-image");
         photo.set(product.image, "");
+        const soldOut = productSoldOut(product);
+        photo.setSoldOut(soldOut);
         if (product.tag) photo.frame.append(element("span", "product-tag", product.tag));
         const title = element("h3", "", product.name);
         title.id = "product-title-" + products.indexOf(product);
@@ -612,6 +669,12 @@
           title,
           element("p", "product-desc", product.description)
         );
+        if (soldOut) {
+          const stockStatus = element("p", "product-stock", "Hết hàng");
+          stockStatus.id = "product-stock-" + products.indexOf(product);
+          link.setAttribute("aria-describedby", stockStatus.id);
+          info.append(stockStatus);
+        }
         const bottom = element("div", "product-bottom");
         bottom.append(
           element("span", "price", variants.length ? priceRange(product, variants) : money(priceOf(product, null))),
@@ -639,6 +702,7 @@
     let storageMode = "local";
     let repairNotice = "";
     let cartView = null;
+    let detailStockUpdater = null;
     let memoryNavigation = false;
 
     function cartUrl() {
@@ -697,22 +761,31 @@
     function normalizeCart(items) {
       const result = new Map();
       let repaired = !Array.isArray(items);
+      let stockAdjusted = false;
       (Array.isArray(items) ? items : []).forEach(raw => {
         if (!raw || typeof raw !== "object" || typeof raw.productId !== "string"
           || !Number.isInteger(raw.quantity) || raw.quantity < 1 || !Number.isFinite(raw.quantity)) {
           repaired = true;
           return;
         }
-        const item = { productId: raw.productId, variantKey: raw.variantKey, quantity: Math.min(raw.quantity, MAX_CART_QUANTITY) };
-        if (!resolveCartItem(item)) { repaired = true; return; }
+        const item = { productId: raw.productId, variantKey: raw.variantKey, quantity: raw.quantity };
+        const resolved = resolveCartItem(item);
+        if (!resolved) { repaired = true; return; }
+        const stock = stockOf(resolved.product, resolved.variant);
+        const limit = stockLimit(resolved.product, resolved.variant);
+        if (limit === 0) { repaired = true; stockAdjusted = true; return; }
+        if (stock !== null && item.quantity > stock) stockAdjusted = true;
+        item.quantity = Math.min(item.quantity, limit);
         const key = itemKey(item);
         if (result.has(key)) {
-          result.get(key).quantity = Math.min(MAX_CART_QUANTITY, result.get(key).quantity + item.quantity);
+          const combined = result.get(key).quantity + item.quantity;
+          if (stock !== null && combined > stock) stockAdjusted = true;
+          result.get(key).quantity = Math.min(limit, combined);
           repaired = true;
         } else result.set(key, item);
         if (raw.quantity !== item.quantity) repaired = true;
       });
-      return { items: Array.from(result.values()), repaired };
+      return { items: Array.from(result.values()), repaired, stockAdjusted };
     }
 
     function readStore(name) {
@@ -744,7 +817,7 @@
         mode = "session";
       }
       if (storageMode === "memory" && cartUpdatedAt > record.updatedAt || !local.available && !session.available) {
-        return { items: cartItems.map(item => ({ ...item })), updatedAt: cartUpdatedAt, mode: "memory", repaired: false };
+        return { ...normalizeCart(cartItems), updatedAt: cartUpdatedAt, mode: "memory" };
       }
       return { ...record, mode };
     }
@@ -771,15 +844,21 @@
       cartUpdatedAt = updatedAt;
     }
 
-    function noteRepair(repaired) {
-      if (repaired) repairNotice = "Giỏ hàng đã bỏ mục không còn hợp lệ hoặc cập nhật số lượng chưa đúng. Bạn hãy kiểm tra lại các món trước khi sao chép đơn.";
+    function noteRepair(repaired, stockAdjusted = false) {
+      if (stockAdjusted) repairNotice = "Giỏ hàng đã cập nhật theo số lượng hiện có: bỏ món hết hàng hoặc giảm số lượng vượt tồn. Bạn hãy kiểm tra lại các món trước khi sao chép đơn.";
+      else if (repaired) repairNotice = "Giỏ hàng đã bỏ mục không còn hợp lệ hoặc cập nhật số lượng chưa đúng. Bạn hãy kiểm tra lại các món trước khi sao chép đơn.";
     }
 
     function refreshCart() {
       const stored = latestStoredCart();
       storageMode = stored.mode;
-      noteRepair(stored.repaired);
+      noteRepair(stored.repaired, stored.stockAdjusted);
       setCartState(stored.items, stored.updatedAt);
+      // Ghi lại bản đã sửa để số lượng cũ không xuất hiện lại khi tải trang lần sau.
+      if (stored.repaired) {
+        cartUpdatedAt = Math.max(Date.now(), Math.min(cartUpdatedAt, Number.MAX_SAFE_INTEGER - 1) + 1);
+        persistCart();
+      }
       updateCartUI();
     }
 
@@ -787,13 +866,14 @@
     function mutateCart(change) {
       const stored = latestStoredCart();
       storageMode = stored.mode;
-      noteRepair(stored.repaired);
+      noteRepair(stored.repaired, stored.stockAdjusted);
       setCartState(stored.items, stored.updatedAt);
       const next = cartItems.map(item => ({ ...item }));
       const result = change(next);
       const normalized = normalizeCart(next);
-      const changed = JSON.stringify(next) !== JSON.stringify(cartItems);
-      if (changed || stored.repaired) {
+      noteRepair(normalized.repaired, normalized.stockAdjusted);
+      const changed = JSON.stringify(normalized.items) !== JSON.stringify(cartItems);
+      if (changed || stored.repaired || normalized.repaired) {
         setCartState(normalized.items, Math.max(Date.now(), Math.min(cartUpdatedAt, Number.MAX_SAFE_INTEGER - 1) + 1));
         persistCart();
       }
@@ -804,13 +884,19 @@
     function addToCart(product, variant, quantity) {
       const reference = variantKey(product, variant);
       if (reference === undefined) return { error: "Mẫu này chưa có mã riêng rõ ràng. Bạn hãy nhắn Anni để shop kiểm tra mã mẫu nhé." };
+      if (validQuantity(quantity) === null) return { error: "Số lượng phải là số nguyên từ 1 đến 999." };
       const item = { productId: productIds.get(product), variantKey: reference, quantity };
       return mutateCart(items => {
         const existing = items.find(entry => itemKey(entry) === itemKey(item));
-        if (!existing) { items.push(item); return { added: quantity }; }
-        const before = existing.quantity;
-        existing.quantity = Math.min(MAX_CART_QUANTITY, before + quantity);
-        return { added: existing.quantity - before };
+        const stock = stockOf(product, variant);
+        const limit = stockLimit(product, variant);
+        const before = existing ? existing.quantity : 0;
+        const remaining = Math.max(0, limit - before);
+        if (!remaining) return { added: 0, stock, limit, reason: limit === 0 ? "sold-out" : "full" };
+        const added = Math.min(quantity, remaining);
+        if (existing) existing.quantity += added;
+        else items.push({ ...item, quantity: added });
+        return { added, stock, limit, inCart: before + added };
       });
     }
 
@@ -864,6 +950,7 @@
       notice.textContent = [storageNotice, repairNotice].filter(Boolean).join(" ");
       notice.hidden = !notice.textContent;
       if (cartView) renderCart();
+      if (detailStockUpdater && !document.getElementById("productDetail").hidden) detailStockUpdater();
     }
 
     function validQuantity(value) {
@@ -893,13 +980,22 @@
       input.inputMode = "numeric";
       input.setAttribute("aria-label", "Số lượng " + accessibleName);
       let value = 1;
-      function set(next) {
-        value = next;
-        input.value = String(next);
-        minus.disabled = next <= 1;
-        plus.disabled = next >= MAX_CART_QUANTITY;
+      let limit = MAX_CART_QUANTITY;
+      let blocked = false;
+      function set(next, maximum = limit, disabled = false) {
+        limit = Math.max(0, Math.min(MAX_CART_QUANTITY, maximum));
+        blocked = disabled || limit === 0;
+        value = limit === 0 ? 0 : Math.max(1, Math.min(next, limit));
+        input.value = String(value);
+        input.min = limit === 0 ? "0" : "1";
+        input.max = String(limit);
+        input.disabled = blocked;
+        minus.disabled = blocked || value <= 1;
+        plus.disabled = blocked || value >= limit;
+        return value;
       }
       function commit() {
+        if (blocked) { set(value, limit, true); return; }
         const next = validQuantity(input.value);
         if (next === null) { set(value); onInvalid(); return; }
         onChange({ quantity: next });
@@ -941,6 +1037,11 @@
       const priceBlock = element("div", "detail-price-block");
       priceBlock.append(element("span", "detail-price-label", "Giá"), price);
       info.append(meta, title, code, element("p", "detail-description", product.description), priceBlock);
+      const stockStatus = element("p", "detail-stock");
+      stockStatus.id = "detailStockStatus";
+      stockStatus.setAttribute("aria-live", "polite");
+      const allowance = element("p", "detail-cart-allowance");
+      allowance.id = "detailCartAllowance";
       const selectionLabel = element("p", "variant-selected");
       selectionLabel.id = "detailSelection";
       selectionLabel.setAttribute("aria-live", "polite");
@@ -958,11 +1059,34 @@
       cartLink.href = cartUrl();
       const optionButtons = [];
       let quantity = 1;
+
+      function detailAllowance() {
+        const selected = selectionFor(product, variants);
+        const ready = !hasVariants || Boolean(selected);
+        const stock = ready ? stockOf(product, selected) : null;
+        const soldOut = ready ? stock === 0 : productSoldOut(product);
+        const limit = ready ? stockLimit(product, selected) : soldOut ? 0 : MAX_CART_QUANTITY;
+        const reference = { productId: productIds.get(product), variantKey: variantKey(product, selected) };
+        const existing = ready ? cartItems.find(item => itemKey(item) === itemKey(reference)) : null;
+        const inCart = existing ? existing.quantity : 0;
+        return { selected, ready, stock, soldOut, limit, inCart, remaining: Math.max(0, limit - inCart) };
+      }
+
       const stepper = quantityControl("detailQuantity", product.name, operation => {
-        quantity = operation.quantity === undefined ? Math.min(MAX_CART_QUANTITY, Math.max(1, quantity + operation.delta)) : operation.quantity;
-        stepper.set(quantity);
-      }, () => { status.textContent = "Số lượng phải là số nguyên từ 1 đến 999. Bạn hãy nhập lại nhé."; });
+        refreshCart();
+        const available = detailAllowance();
+        if (!available.remaining) {
+          updateAvailability();
+          status.textContent = available.soldOut ? "Mẫu này đã hết hàng. Bạn có thể chọn mẫu khác để xem." : "Bạn đã có đủ số lượng cho mẫu này trong giỏ hàng.";
+          return;
+        }
+        const requested = operation.quantity === undefined ? quantity + operation.delta : operation.quantity;
+        quantity = stepper.set(requested, available.remaining);
+        status.textContent = requested > available.remaining ? "Bạn chỉ có thể thêm tối đa " + available.remaining + " sản phẩm nữa. Số lượng muốn thêm đã được cập nhật." : "";
+      }, () => { status.textContent = "Nhập số nguyên từ 1 đến " + stepper.input.max + " theo số lượng có thể thêm vào giỏ."; });
       stepper.group.classList.add("detail-quantity");
+      stepper.input.setAttribute("aria-describedby", stockStatus.id + " " + allowance.id);
+      addButton.setAttribute("aria-describedby", stockStatus.id + " " + allowance.id);
 
       if (hasVariants) {
         const picker = element("fieldset", "detail-variants");
@@ -981,37 +1105,63 @@
           check.setAttribute("aria-hidden", "true");
           thumb.frame.append(check);
           const copy = element("span", "variant-copy");
-          copy.append(element("span", "variant-name", name), element("span", "variant-price", money(priceOf(product, variant))));
+          const variantStock = element("span", "variant-stock");
+          copy.append(element("span", "variant-name", name), element("span", "variant-price", money(priceOf(product, variant))), variantStock);
           button.append(thumb.frame, copy);
           button.addEventListener("click", () => {
             selectedVariants.set(product, variant);
             status.textContent = "";
             updateDetail();
           });
-          optionButtons.push(button);
+          optionButtons.push({ button, thumb, variantStock, variant, name });
           options.append(button);
         });
         picker.append(options, selectionLabel, selectedCode);
         info.append(picker);
-        addButton.setAttribute("aria-describedby", selectionLabel.id);
+        addButton.setAttribute("aria-describedby", selectionLabel.id + " " + stockStatus.id + " " + allowance.id);
+      }
+
+      function updateAvailability() {
+        const available = detailAllowance();
+        const selectedName = available.selected ? nameOfVariant(available.selected, variants.indexOf(available.selected)) : "";
+        photo.setSoldOut(available.soldOut);
+        stockStatus.textContent = available.soldOut ? "Hết hàng" : available.ready && available.stock !== null ? "Còn " + available.stock + " sản phẩm" : "";
+        stockStatus.hidden = !stockStatus.textContent;
+        if (available.soldOut) allowance.textContent = "Bạn vẫn có thể xem ảnh và chọn mẫu khác, hoặc nhắn Anni để hỏi thêm.";
+        else if (available.ready && available.inCart) allowance.textContent = "Đang có " + available.inCart + " trong giỏ. " + (available.remaining ? "Có thể thêm tối đa " + available.remaining + " sản phẩm nữa." : "Bạn đã có đủ số lượng cho mẫu này trong giỏ.");
+        else if (available.ready && available.stock !== null && available.stock > MAX_CART_QUANTITY) allowance.textContent = "Giỏ giữ tối đa " + MAX_CART_QUANTITY + " sản phẩm cho mỗi mẫu.";
+        else allowance.textContent = "";
+        allowance.hidden = !allowance.textContent;
+        const previousQuantity = quantity;
+        quantity = stepper.set(quantity, available.remaining);
+        if (available.remaining > 0 && previousQuantity > available.remaining) status.textContent = "Số lượng muốn thêm đã được giới hạn còn " + available.remaining + " theo số lượng hiện có trong giỏ và tại shop.";
+        addButton.disabled = !available.ready || available.soldOut || !available.remaining;
+        addButton.textContent = available.soldOut ? "Hết hàng" : available.ready && !available.remaining ? "Đã đủ số lượng trong giỏ" : "Thêm vào giỏ hàng";
+        addButton.setAttribute("aria-label", available.soldOut ? "Hết hàng: " + product.name + (selectedName ? " – " + selectedName : "") : available.ready && !available.remaining ? "Đã đủ số lượng của mẫu này trong giỏ hàng" : available.ready ? "Thêm " + product.name + (selectedName ? " – " + selectedName : "") + " vào giỏ hàng" : "Chọn mẫu trước khi thêm vào giỏ hàng");
+        optionButtons.forEach(option => {
+          const stock = stockOf(product, option.variant);
+          const text = stock === 0 ? "Hết hàng" : stock === null ? "" : "Còn " + stock + " sản phẩm";
+          option.thumb.setSoldOut(stock === 0);
+          option.variantStock.textContent = text;
+          option.variantStock.hidden = !text;
+          option.button.setAttribute("aria-label", option.name + " – " + money(priceOf(product, option.variant)) + (text ? " – " + text : ""));
+        });
       }
 
       function updateDetail() {
         const selected = selectionFor(product, variants);
-        const canAdd = !hasVariants || Boolean(selected);
         const selectedName = selected ? nameOfVariant(selected, variants.indexOf(selected)) : "";
         photo.set(selected ? selected.image : product.image, product.name + (selected ? " – " + selectedName : ""));
         caption.textContent = selected ? "Ảnh mẫu: " + selectedName : "Ảnh tổng quan sản phẩm";
         price.textContent = hasVariants && !selected ? priceRange(product, variants) : money(priceOf(product, selected));
-        addButton.disabled = !canAdd;
-        addButton.setAttribute("aria-label", canAdd ? "Thêm " + product.name + (selected ? " – " + selectedName : "") + " vào giỏ hàng" : "Chọn mẫu trước khi thêm vào giỏ hàng");
         if (hasVariants) {
           selectionLabel.textContent = selected ? "Đã chọn: " + selectedName : "Chọn một mẫu trước khi thêm vào giỏ hàng.";
           selectionLabel.classList.toggle("is-selected", Boolean(selected));
           selectedCode.textContent = variantCode(selected) ? "Mã mẫu: " + variantCode(selected) : "";
           selectedCode.hidden = !variantCode(selected);
-          optionButtons.forEach((button, index) => button.setAttribute("aria-pressed", String(variants[index] === selected)));
+          optionButtons.forEach(option => option.button.setAttribute("aria-pressed", String(option.variant === selected)));
         }
+        updateAvailability();
       }
 
       addButton.addEventListener("click", () => {
@@ -1023,17 +1173,16 @@
           stepper.input.focus({ preventScroll: true });
           return;
         }
-        quantity = requested;
-        stepper.set(quantity);
-        const result = addToCart(product, selected, quantity);
+        const result = addToCart(product, selected, requested);
         if (result.error) { status.textContent = result.error; return; }
         const name = product.name + (selected ? " – " + nameOfVariant(selected, variants.indexOf(selected)) : "");
-        status.textContent = result.added ? "Đã thêm " + result.added + " × " + name + " vào giỏ hàng." : "Mẫu này đã đạt giới hạn 999 sản phẩm trong giỏ.";
-        if (result.added && result.added < quantity) status.textContent += " Giỏ giữ tối đa 999 sản phẩm cho mỗi mẫu.";
+        status.textContent = result.added ? "Đã thêm " + result.added + " × " + name + " vào giỏ hàng." : result.reason === "sold-out" ? "Mẫu này đã hết hàng. Bạn hãy chọn mẫu khác hoặc nhắn Anni để hỏi thêm." : "Bạn đã có đủ số lượng cho mẫu này trong giỏ hàng.";
+        if (result.added && result.added < requested) status.textContent += " Chỉ thêm được " + result.added + " trong " + requested + " sản phẩm đã chọn; giỏ giữ tối đa " + result.limit + " cho mẫu này.";
       });
-      info.append(stepper.group, addButton, element("p", "detail-cart-note", "Thêm những món bạn thích, rồi vào giỏ để sao chép đơn và gửi cho Anni qua Messenger."), status, cartLink);
+      info.append(stockStatus, allowance, stepper.group, addButton, element("p", "detail-cart-note", "Thêm những món bạn thích, rồi vào giỏ để sao chép đơn và gửi cho Anni qua Messenger."), status, cartLink);
       layout.append(gallery, info);
       detail.append(backToProducts(), layout);
+      detailStockUpdater = updateAvailability;
       updateDetail();
     }
 
@@ -1132,12 +1281,15 @@
       const variantId = element("p", "cart-item-code", variantCode(resolved.variant) ? "Mã mẫu: " + variantCode(resolved.variant) : "");
       variantId.hidden = !variantCode(resolved.variant);
       const unitPrice = element("p", "cart-unit-price");
+      const stockStatus = element("p", "cart-item-stock");
       const info = element("div", "cart-item-info");
-      info.append(name, variant, code, variantId, unitPrice);
+      info.append(name, variant, code, variantId, unitPrice, stockStatus);
       const actions = element("div", "cart-row-actions");
       const control = quantityControl("cart-quantity-" + (++cartView.nextRowId), resolved.product.name + (resolved.variant ? " – " + resolved.variantName : ""), operation => changeCartQuantity(key, operation), () => {
-        cartView.status.textContent = "Số lượng phải là số nguyên từ 1 đến 999. Giỏ hàng vẫn giữ số lượng trước đó.";
+        cartView.status.textContent = "Nhập số nguyên từ 1 đến " + control.input.max + ". Giỏ hàng vẫn giữ số lượng trước đó.";
       });
+      stockStatus.id = control.input.id + "-stock";
+      control.input.setAttribute("aria-describedby", stockStatus.id);
       control.group.classList.add("cart-quantity");
       control.input.classList.add("cart-quantity-input");
       control.minus.dataset.cartAction = "decrease";
@@ -1158,17 +1310,21 @@
       });
       actions.append(control.group, lineTotal, remove);
       row.append(photo.frame, info, actions);
-      return { row, control, unitPrice, amount, remove };
+      return { row, control, unitPrice, amount, remove, stockStatus };
     }
 
     function changeCartQuantity(key, operation) {
       const result = mutateCart(items => {
         const item = items.find(entry => itemKey(entry) === key);
-        if (!item) return false;
-        item.quantity = operation.quantity === undefined ? Math.max(1, Math.min(MAX_CART_QUANTITY, item.quantity + operation.delta)) : operation.quantity;
-        return true;
+        if (!item) return { missing: true };
+        const resolved = resolveCartItem(item);
+        const limit = stockLimit(resolved.product, resolved.variant);
+        const requested = operation.quantity === undefined ? item.quantity + operation.delta : operation.quantity;
+        if (!Number.isInteger(requested) || requested < 1) return { invalid: true, limit };
+        item.quantity = Math.max(1, Math.min(limit, requested));
+        return { quantity: item.quantity, limit, capped: requested > limit };
       });
-      cartView.status.textContent = result ? "Đã cập nhật số lượng trong giỏ hàng." : "Sản phẩm này đã được xóa ở thẻ khác. Giỏ hàng đã cập nhật theo bản mới nhất.";
+      cartView.status.textContent = result.missing ? "Sản phẩm này đã hết hàng hoặc không còn trong giỏ. Giỏ hàng đã cập nhật theo bản mới nhất." : result.invalid ? "Nhập số nguyên từ 1 đến " + result.limit + ". Giỏ vẫn giữ số lượng trước đó." : result.capped ? "Mẫu này chỉ có thể giữ tối đa " + result.limit + " sản phẩm trong giỏ. Số lượng đã được cập nhật thành " + result.quantity + "." : "Đã cập nhật số lượng trong giỏ hàng.";
     }
 
     function renderCart() {
@@ -1189,9 +1345,12 @@
         if (!existing) { existing = createCartRow(item); view.rows.set(key, existing); }
         if (view.list.children[index] !== existing.row) view.list.insertBefore(existing.row, view.list.children[index] || null);
         const resolved = resolveCartItem(item);
-        existing.control.set(item.quantity);
+        existing.control.set(item.quantity, stockLimit(resolved.product, resolved.variant));
         existing.unitPrice.textContent = "Đơn giá: " + money(resolved.price);
         existing.amount.textContent = Number.isFinite(resolved.lineTotal) ? money(resolved.lineTotal) : "Chờ báo giá";
+        const stock = stockOf(resolved.product, resolved.variant);
+        existing.stockStatus.textContent = stock === null ? "" : "Hiện còn " + stock + " sản phẩm.";
+        existing.stockStatus.hidden = stock === null;
       });
       const total = cartTotals();
       const empty = cartItems.length === 0;
@@ -1228,6 +1387,7 @@
       try {
         if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") throw new Error("Clipboard unavailable");
         await navigator.clipboard.writeText(content);
+        refreshCart();
         if (revision !== cartRevision || content !== view.message.value) {
           view.feedback.textContent = "Giỏ hàng đã thay đổi trong lúc sao chép. Hãy bấm “Sao chép đơn hàng” lại để lấy nội dung mới.";
           return;
@@ -1235,6 +1395,7 @@
         view.lastCopied = content;
         view.feedback.textContent = "Đã sao chép đơn hàng. Mở Messenger, dán nội dung vào cuộc trò chuyện rồi bấm gửi cho Anni.";
       } catch {
+        refreshCart();
         if (revision !== cartRevision || content !== view.message.value) {
           view.feedback.textContent = "Giỏ hàng đã thay đổi. Hãy bấm “Sao chép đơn hàng” lại để chọn nội dung mới.";
           return;
@@ -1251,6 +1412,7 @@
     }
 
     function renderPage() {
+      detailStockUpdater = null;
       document.querySelectorAll('header a[href^="#"],footer a[href^="#"],.hero-actions a[href^="#"]').forEach(link => {
         link.href = homeUrl(link.getAttribute("href"));
       });
