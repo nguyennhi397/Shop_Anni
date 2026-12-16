@@ -214,8 +214,8 @@
     .cart-quote-note{color:var(--rose-dark)}
     .cart-message-label{display:block;margin:22px 0 8px;font-size:13px;font-weight:600}
     .cart-message{display:block;width:100%;max-width:100%;min-width:0;min-height:260px;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font:400 13px/1.7 var(--sans);resize:vertical}
-    .cart-actions{display:grid;gap:10px;margin-top:14px}
-    .cart-actions .button{width:100%;min-width:0;min-height:48px;padding:12px 13px;font-size:11px;line-height:1.6;letter-spacing:.04em;text-align:center;cursor:pointer}
+    .cart-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
+    .cart-actions .button{width:100%;min-width:0;min-height:48px;padding:12px 13px;font-size:13px;line-height:1.6;letter-spacing:0;text-transform:none;text-align:center;cursor:pointer}
     .cart-actions .button:disabled{opacity:.6;cursor:not-allowed;transform:none}
     .cart-paste-hint{margin:14px 0 0}
     .cart-feedback,.cart-update-status{min-height:0;margin:12px 0 0;font-size:12px;line-height:1.7;color:var(--rose-dark);overflow-wrap:anywhere}
@@ -384,13 +384,12 @@
       .cart-summary{padding:18px 14px}
       .cart-summary h2{font-size:24px;margin-bottom:14px}
       .cart-order-preview{margin-top:12px}
-      .cart-message{min-height:200px;font-size:16px}
-      .cart-actions{grid-template-columns:1fr 1fr;gap:8px}
-      .cart-actions .button{padding:10px 7px;font-size:11px;letter-spacing:0;min-height:48px}
+      .cart-message{height:200px;min-height:200px;font-size:16px}
+      .cart-summary .cart-actions,.cart-summary .cart-feedback,.cart-summary .cart-paste-hint{display:none}
       .mobile-checkout-dock{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;gap:8px;min-width:0;padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border-top:1px solid var(--line);background:var(--paper);box-shadow:0 -4px 18px rgba(48,42,40,.06)}
       .cart-dock-totals{display:flex;justify-content:space-between;align-items:center;gap:12px;min-width:0;font-size:12px;line-height:1.5}
       .cart-dock-totals strong{font-size:19px;color:var(--rose-dark)}
-      .mobile-checkout-dock .button{width:100%;min-width:0;min-height:49px;padding:10px;font-size:13px;font-weight:600;letter-spacing:0;line-height:1.4;border-radius:4px;cursor:pointer}
+      .mobile-checkout-dock .button{width:100%;min-width:0;min-height:49px;padding:10px;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;text-align:center;line-height:1.4;border-radius:4px;cursor:pointer}
       .mobile-checkout-dock .button:disabled{opacity:.6;cursor:wait;transform:none}
       .cart-dock-hint{margin:0;font-size:11px;color:var(--muted);text-align:center;line-height:1.5}
       .cart-mobile-feedback{margin:0;font-size:12px;line-height:1.5;color:var(--rose-dark)}
@@ -499,6 +498,9 @@
          Bạn cũng có thể dùng đường dẫn ảnh công khai đầy đủ.
     */
     const messengerLink = "https://m.me/nhonhi.nhi0311";
+    const copyOrderLabel = "Bước 1: Sao chép đơn hàng";
+    const openMessengerLabel = "Bước 2: Nhấn đây để mở Messenger rồi dán đơn hàng";
+    const copyingOrderLabel = "Bước 1: Đang sao chép…";
 
     /*
       Mỗi sản phẩm có id riêng để tạo liên kết trang chi tiết.
@@ -1493,10 +1495,10 @@
       preview.id = "cartOrderPreview";
       preview.open = !isMobileLayout();
       preview.append(element("summary", "", "Xem nội dung đơn gửi shop"), label, message);
-      const copy = element("button", "button", "Sao chép đơn hàng");
+      const copy = element("button", "button", copyOrderLabel);
       copy.id = "copyCartButton";
       copy.type = "button";
-      const messenger = element("a", "button button-outline", "Mở Messenger để nhắn");
+      const messenger = element("a", "button button-outline", openMessengerLabel);
       messenger.id = "cartMessengerLink";
       messenger.href = messengerLink;
       messenger.target = "_blank";
@@ -1507,7 +1509,7 @@
       feedback.id = "cartFeedback";
       feedback.setAttribute("role", "status");
       feedback.setAttribute("aria-live", "polite");
-      const hint = element("p", "cart-paste-hint", "Sau khi sao chép, bạn tự dán nội dung vào cuộc trò chuyện Messenger và bấm gửi cho Anni.");
+      const hint = element("p", "cart-paste-hint", "Trong Messenger, dán đơn vào ô nhắn tin rồi bấm Gửi cho Anni.");
       summary.append(summaryTitle, totals, quoteNote, note, preview, actions, feedback, hint);
       layout.append(list, summary);
       const dock = element("div", "mobile-checkout-dock");
@@ -1518,23 +1520,24 @@
       const dockAmount = element("strong");
       dockAmount.id = "mobileCartTotal";
       dockTotals.append(dockLabel, dockAmount);
-      const mobileCheckout = element("button", "button", "Sao chép & mở Messenger");
+      const mobileCheckout = element("button", "button", copyOrderLabel);
       mobileCheckout.id = "mobileCheckoutButton";
       mobileCheckout.type = "button";
-      const mobileHint = element("p", "cart-dock-hint", "Sau đó dán đơn vào Messenger và bấm gửi.");
+      const mobileHint = element("p", "cart-dock-hint", "Trong Messenger: chạm giữ ô nhắn tin → Dán → Gửi.");
       const mobileFeedback = element("p", "cart-mobile-feedback");
       mobileFeedback.id = "mobileCartFeedback";
-      const mobileMessenger = element("a", "button cart-dock-messenger", "Mở Messenger");
+      mobileFeedback.setAttribute("role", "status");
+      mobileFeedback.setAttribute("aria-live", "polite");
+      const mobileMessenger = element("a", "button cart-dock-messenger", openMessengerLabel);
       mobileMessenger.id = "mobileMessengerFallback";
       mobileMessenger.href = messengerLink;
       mobileMessenger.target = "_blank";
       mobileMessenger.rel = "noopener noreferrer";
-      mobileMessenger.hidden = true;
-      dock.append(dockTotals, mobileCheckout, mobileHint, mobileFeedback, mobileMessenger);
+      dock.append(dockTotals, mobileCheckout, mobileMessenger, mobileHint, mobileFeedback);
       page.append(back, title, intro, status, empty, layout, dock);
       cartView = { page, title, status, empty, emptyLink, layout, list, units, subtotal, quoteNote, message, copy, feedback, preview, dock, dockLabel, dockAmount, mobileCheckout, mobileFeedback, mobileMessenger, rows: new Map(), nextRowId: 0, busy: false, renderedRevision: -1, lastCopied: null };
       copy.addEventListener("click", copyCartOrder);
-      mobileCheckout.addEventListener("click", () => copyCartOrder({ openMessenger: true }));
+      mobileCheckout.addEventListener("click", copyCartOrder);
       return cartView;
     }
 
@@ -1642,10 +1645,9 @@
       view.message.value = orderMessage();
       view.copy.disabled = empty || view.busy;
       view.mobileCheckout.disabled = empty || view.busy;
-      view.mobileCheckout.textContent = view.busy ? "Đang sao chép…" : "Sao chép & mở Messenger";
+      view.mobileCheckout.textContent = view.busy ? copyingOrderLabel : copyOrderLabel;
       if (view.renderedRevision !== cartRevision) {
-        view.copy.textContent = view.busy ? "Đang sao chép…" : "Sao chép đơn hàng";
-        view.mobileMessenger.hidden = true;
+        view.copy.textContent = view.busy ? copyingOrderLabel : copyOrderLabel;
         if (view.lastCopied !== null) setCartFeedback("Nội dung đơn đã thay đổi. Hãy sao chép lại trước khi gửi qua Messenger.");
       }
       view.renderedRevision = cartRevision;
@@ -1664,20 +1666,18 @@
       syncMobileMeasurements();
     }
 
-    async function copyCartOrder(options = {}) {
+    async function copyCartOrder() {
       refreshCart();
       const view = cartView;
       if (!view || !cartItems.length || view.busy) return false;
-      const openMessenger = options.openMessenger === true;
       const revision = cartRevision;
       const content = view.message.value;
       let copied = false;
       view.busy = true;
       view.copy.disabled = true;
-      view.copy.textContent = "Đang sao chép…";
+      view.copy.textContent = copyingOrderLabel;
       view.mobileCheckout.disabled = true;
-      view.mobileCheckout.textContent = "Đang sao chép…";
-      view.mobileMessenger.hidden = true;
+      view.mobileCheckout.textContent = copyingOrderLabel;
       setCartFeedback("");
       try {
         if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") throw new Error("Clipboard unavailable");
@@ -1689,7 +1689,7 @@
         }
         view.lastCopied = content;
         copied = true;
-        setCartFeedback("Đã sao chép đơn hàng. Mở Messenger, dán nội dung vào cuộc trò chuyện rồi bấm gửi cho Anni.");
+        setCartFeedback("Đã sao chép đơn hàng. Bấm Bước 2, dán vào ô nhắn tin rồi bấm Gửi.");
       } catch {
         refreshCart();
         if (revision !== cartRevision || content !== view.message.value) {
@@ -1697,36 +1697,20 @@
           return false;
         }
         view.preview.open = true;
-        view.mobileMessenger.hidden = false;
         view.message.focus({ preventScroll: true });
         view.message.select();
         view.message.setSelectionRange(0, content.length);
         setCartFeedback(isMobileLayout()
-          ? "Chạm giữ nội dung đã chọn và bấm Sao chép. Sau đó mở Messenger, dán đơn và bấm gửi."
-          : "Nội dung đã được chọn. Nhấn Ctrl+C (Windows) hoặc ⌘C (Mac), sau đó mở Messenger, dán đơn và bấm gửi.");
+          ? "Chạm giữ nội dung đã chọn và bấm Sao chép. Sau đó bấm Bước 2, dán đơn vào Messenger rồi bấm Gửi."
+          : "Nội dung đã được chọn. Nhấn Ctrl+C (Windows) hoặc ⌘C (Mac), sau đó bấm Bước 2, dán đơn vào Messenger rồi bấm Gửi.");
         if (typeof view.message.scrollIntoView === "function") view.message.scrollIntoView({ block: "center" });
       } finally {
         view.busy = false;
         view.copy.disabled = cartItems.length === 0;
-        view.copy.textContent = "Sao chép đơn hàng";
+        view.copy.textContent = copyOrderLabel;
         view.mobileCheckout.disabled = cartItems.length === 0;
-        view.mobileCheckout.textContent = "Sao chép & mở Messenger";
+        view.mobileCheckout.textContent = copyOrderLabel;
         syncMobileMeasurements();
-      }
-      if (copied && openMessenger) {
-        if (storageMode === "memory") {
-          // Giữ nguyên tài liệu khi giỏ chỉ có trong bộ nhớ; liên kết mở thẻ khác.
-          view.mobileMessenger.hidden = false;
-          setCartFeedback("Đã sao chép đơn. Chạm “Mở Messenger” bên dưới, dán nội dung và bấm gửi.");
-        } else {
-          // Chuyển cùng thẻ sau khi sao chép thành công, tránh bị chặn cửa sổ bật lên.
-          // Giỏ đã được lưu; khách có thể quay lại bằng nút Quay lại của trình duyệt.
-          try { window.location.assign(messengerLink); }
-          catch {
-            view.mobileMessenger.hidden = false;
-            setCartFeedback("Đã sao chép đơn. Chạm “Mở Messenger” bên dưới để tiếp tục.");
-          }
-        }
       }
       return copied;
     }
