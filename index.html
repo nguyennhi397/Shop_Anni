@@ -120,34 +120,14 @@
     .variant-selected{margin:14px 0 0;min-height:22px;font-size:13px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
     .variant-selected.is-selected{color:var(--rose-dark)}
     .detail-selected-code{margin:4px 0 0;font-size:11px;color:var(--muted);overflow-wrap:anywhere}
-    .detail-order-button{width:100%;min-height:50px;margin-top:24px;cursor:pointer}
-    .detail-order-button:disabled{background:#e9dfda;border-color:#e9dfda;color:#817570;cursor:not-allowed;transform:none}
-    .detail-order-note{margin:10px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}
+    .detail-add-button{width:100%;min-height:50px;margin-top:24px;cursor:pointer}
+    .detail-add-button:disabled{background:#e9dfda;border-color:#e9dfda;color:#817570;cursor:not-allowed;transform:none}
+    .detail-cart-note{margin:10px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}
     .detail-not-found{max-width:600px;padding:30px 0 60px}
     .detail-not-found h1{margin:0 0 18px;font-size:clamp(30px,5vw,46px)}
     .detail-not-found p{font-size:14px;line-height:1.8;color:var(--muted)}
     .detail-not-found .button{min-height:46px;margin-top:8px}
-    .product-card-link:focus-visible,.detail-back:focus-visible,.variant-option:focus-visible,.detail-order-button:focus-visible,.filter:focus-visible,.order-dialog button:focus-visible,.order-dialog a:focus-visible,.order-dialog textarea:focus-visible{outline:3px solid var(--rose-dark);outline-offset:3px}
-    body.order-dialog-open{overflow:hidden}
-    .order-dialog{width:min(540px,calc(100% - 32px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:25px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);box-shadow:0 20px 70px #302a2826;overflow-y:auto}
-    .order-dialog::backdrop{background:#302a2870}
-    .order-dialog-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
-    .order-dialog h2{font:500 27px/1.25 var(--serif);margin:4px 0 0}
-    .order-close{flex-shrink:0;min-height:44px;min-width:44px;padding:8px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink);font-size:12px;cursor:pointer}
-    .order-summary{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line)}
-    .order-image{position:relative;width:92px;aspect-ratio:1;background:var(--cream);overflow:hidden;border-radius:4px}
-    .order-image img{display:block;width:100%;height:100%;object-fit:contain}
-    .order-summary-copy{min-width:0;overflow-wrap:anywhere}
-    .order-product-name{font:500 19px/1.35 var(--serif);margin:0 0 7px}
-    .order-variant-name,.order-variant-id{font-size:12px;line-height:1.5;margin:3px 0;color:var(--muted)}
-    .order-price{display:block;margin-top:6px;font-size:14px}
-    .order-hint{font-size:13px;line-height:1.7;margin:18px 0 12px;color:var(--muted)}
-    .order-message-label{display:block;margin-bottom:7px;font-size:12px;font-weight:700}
-    .order-message{display:block;width:100%;max-width:100%;min-height:158px;padding:12px;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--ink);font:400 13px/1.65 var(--sans);resize:vertical}
-    .order-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-    .order-actions .button{flex:1 1 180px;min-height:46px;padding:12px 14px;font-size:10px;text-align:center;cursor:pointer}
-    .order-actions .button:disabled{cursor:wait;opacity:.65}
-    .order-feedback{min-height:20px;margin:12px 0 0;font-size:12px;line-height:1.6;color:var(--rose-dark)}
+    .product-card-link:focus-visible,.detail-back:focus-visible,.variant-option:focus-visible,.detail-add-button:focus-visible,.filter:focus-visible{outline:3px solid var(--rose-dark);outline-offset:3px}
     @media(max-width:900px){
       .detail-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
       .variant-option{grid-template-columns:54px minmax(0,1fr);gap:8px;padding:8px}
@@ -166,13 +146,6 @@
       .variant-option{grid-template-columns:minmax(0,1fr);gap:9px;padding:9px}
       .variant-name{font-size:13px}
       .variant-price{font-size:13px}
-      .order-dialog{padding:18px}
-      .order-dialog h2{font-size:23px}
-      .order-summary{grid-template-columns:76px minmax(0,1fr);gap:12px}
-      .order-image{width:76px}
-      .order-message{font-size:16px}
-      .order-actions{flex-direction:column}
-      .order-actions .button{flex:auto;width:100%}
     }
 
     /* LOGO ANNI: ảnh nhỏ bên trái chữ SHOP ANNI trên thanh đầu trang. */
@@ -197,6 +170,91 @@
       .nav .brand{font-size:18px}
       .nav .brand-logo{width:30px;height:30px}
     }
+    /* GIỎ HÀNG: chọn nhiều sản phẩm rồi sao chép để gửi qua Messenger. */
+    .nav-cart{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;flex-shrink:0;white-space:nowrap;text-transform:none;letter-spacing:.02em;font-size:12px}
+    .cart-count{display:inline-flex;align-items:center;justify-content:center;min-width:23px;min-height:23px;padding:1px 6px;border-radius:20px;background:var(--rose-dark);color:#fff;font-size:11px;font-weight:700;letter-spacing:0}
+    .storage-notice{max-width:1112px;margin:16px auto 0;padding:12px 16px;background:var(--cream);border-left:3px solid var(--rose);color:var(--ink);font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+    .detail-product-code{margin:0 0 18px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+    .detail-quantity{margin-top:24px}
+    .quantity-label{display:block;margin-bottom:7px;font-size:12px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+    .quantity-stepper{display:inline-grid;grid-template-columns:44px 54px 44px;max-width:100%;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--paper)}
+    .quantity-button{display:flex;align-items:center;justify-content:center;min-width:0;min-height:44px;padding:0;border:0;background:transparent;color:var(--ink);font-size:22px;cursor:pointer;touch-action:manipulation}
+    .quantity-button:hover:not(:disabled){background:var(--cream)}
+    .quantity-button:disabled{color:#b7aaa4;cursor:not-allowed}
+    .quantity-input{display:block;width:100%;min-width:0;min-height:44px;margin:0;padding:7px 3px;border:0;border-right:1px solid var(--line);border-left:1px solid var(--line);border-radius:0;background:var(--paper);color:var(--ink);font:400 16px/1.4 var(--sans);text-align:center;appearance:textfield;-moz-appearance:textfield}
+    .quantity-input::-webkit-inner-spin-button,.quantity-input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+    .detail-add-status{min-height:22px;margin:13px 0 0;font-size:13px;line-height:1.7;color:var(--rose-dark);overflow-wrap:anywhere}
+    .detail-cart-link{display:inline-flex;align-items:center;min-height:44px;margin-top:2px;font-size:13px;color:var(--rose-dark);text-decoration:underline;text-underline-offset:4px}
+    .cart-page{max-width:1160px;margin:auto;padding:30px 24px 80px;min-width:0}
+    .cart-heading{max-width:none;margin:0 0 14px;font:500 clamp(34px,4.5vw,48px)/1.2 var(--serif);letter-spacing:-.025em;overflow-wrap:anywhere}
+    .cart-intro{max-width:680px;margin:0 0 23px;font-size:14px;line-height:1.8;color:var(--muted)}
+    .cart-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:28px;align-items:start}
+    .cart-items{display:grid;gap:14px;min-width:0}
+    .cart-item{display:grid;grid-template-columns:82px minmax(0,1fr) 144px;gap:17px;align-items:start;min-width:0;padding:18px;border:1px solid var(--line);border-radius:7px;background:var(--paper)}
+    .cart-image{position:relative;display:block;width:100%;aspect-ratio:1;background:var(--cream);overflow:hidden;border-radius:4px}
+    .cart-image img{display:block;width:100%;height:100%;object-fit:contain}
+    .cart-item-info,.cart-row-actions{min-width:0}
+    .cart-item-name{margin:0 0 6px;font:500 20px/1.3 var(--serif);overflow-wrap:anywhere}
+    .cart-item-name a:hover{color:var(--rose-dark)}
+    .cart-item-variant,.cart-item-code,.cart-unit-price{margin:4px 0;font-size:12px;line-height:1.65;color:var(--muted);overflow-wrap:anywhere}
+    .cart-unit-price{margin-top:9px;color:var(--ink)}
+    .cart-row-actions{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+    .cart-quantity .quantity-label{font-size:11px;font-weight:400;color:var(--muted)}
+    .cart-line-total{min-width:0;margin:0;text-align:right;line-height:1.5;overflow-wrap:anywhere}
+    .cart-line-total span{display:block;font-size:11px;color:var(--muted)}
+    .cart-line-total strong{font-size:14px;font-weight:600}
+    .cart-item-remove{min-width:60px;min-height:44px;padding:8px 9px;border:0;background:transparent;color:var(--rose-dark);font-size:12px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+    .cart-summary{min-width:0;padding:23px;border:1px solid var(--line);border-radius:7px;background:var(--cream)}
+    .cart-summary h2{margin:0 0 18px;font:500 27px/1.3 var(--serif)}
+    .cart-totals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:12px;margin:0 0 12px;font-size:13px}
+    .cart-totals dt,.cart-totals dd{min-width:0;margin:0;overflow-wrap:anywhere}
+    .cart-totals dd{text-align:right;font-weight:600}
+    .cart-subtotal{font-size:19px;color:var(--rose-dark)}
+    .cart-quote-note,.cart-summary-note,.cart-paste-hint{margin:0 0 18px;font-size:12px;line-height:1.75;color:var(--muted);overflow-wrap:anywhere}
+    .cart-quote-note{color:var(--rose-dark)}
+    .cart-message-label{display:block;margin:22px 0 8px;font-size:13px;font-weight:600}
+    .cart-message{display:block;width:100%;max-width:100%;min-width:0;min-height:260px;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font:400 13px/1.7 var(--sans);resize:vertical}
+    .cart-actions{display:grid;gap:10px;margin-top:14px}
+    .cart-actions .button{width:100%;min-width:0;min-height:48px;padding:12px 13px;font-size:11px;line-height:1.6;letter-spacing:.04em;text-align:center;cursor:pointer}
+    .cart-actions .button:disabled{opacity:.6;cursor:not-allowed;transform:none}
+    .cart-paste-hint{margin:14px 0 0}
+    .cart-feedback,.cart-update-status{min-height:0;margin:12px 0 0;font-size:12px;line-height:1.7;color:var(--rose-dark);overflow-wrap:anywhere}
+    .cart-feedback:empty,.cart-update-status:empty{display:none}
+    .cart-update-status{margin:0 0 18px}
+    .cart-empty{padding:40px 24px;border:1px solid var(--line);border-radius:7px;background:var(--cream);text-align:center}
+    .cart-empty h2{margin-bottom:13px;font:500 28px/1.3 var(--serif)}
+    .cart-empty p{max-width:480px;margin:0 auto 24px;font-size:14px;line-height:1.8;color:var(--muted)}
+    .cart-empty .button{min-height:48px}
+    a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--rose-dark);outline-offset:3px}
+    .quantity-button:focus-visible,.quantity-input:focus-visible{position:relative;outline-offset:-3px}
+    @media(max-width:1000px){.cart-layout{grid-template-columns:minmax(0,1fr);gap:24px}.cart-summary{max-width:none}.cart-message{min-height:210px}}
+    .navlinks a{display:inline-flex;align-items:center;min-height:44px}
+    @media(max-width:760px){
+      .nav{flex-wrap:wrap;row-gap:4px}
+      .nav-cart{padding:8px;font-size:10px;gap:4px}
+      .cart-count{min-width:20px;min-height:20px;padding:1px 4px;font-size:10px}
+      .storage-notice{margin-right:17px;margin-left:17px}
+    }
+    @media(max-width:560px){
+      .nav{column-gap:6px}
+      .nav-cart{padding:8px 7px}
+      .cart-page{padding:18px 17px 60px}
+      .cart-page .detail-back{margin-bottom:18px}
+      .cart-heading{font-size:34px}
+      .cart-item{grid-template-columns:74px minmax(0,1fr);gap:12px;padding:14px}
+      .cart-item-name{font-size:20px}
+      .cart-row-actions{grid-column:1/-1;display:grid;grid-template-columns:144px minmax(0,1fr);gap:6px 10px;align-items:end}
+      .cart-line-total{padding-bottom:5px}
+      .cart-item-remove{grid-column:2;justify-self:end}
+      .cart-summary{padding:19px 16px}
+      .cart-message{font-size:16px}
+      .cart-empty{padding:32px 18px}
+    }
+
+    @media(max-width:340px){
+      .nav .navlinks{order:3;flex:0 0 100%;justify-content:center}
+      .nav-cart{margin-left:auto}
+    }
   </style>
 </head>
 <body>
@@ -210,11 +268,13 @@
       <div class="navlinks">
         <a href="#home">Trang chủ</a><a href="#products">Sản phẩm</a><a href="#about">Về Anni</a>
       </div>
-      <a class="nav-cta" id="navOrder" href="#contact">Đặt hàng</a>
+      <a class="nav-cta nav-cart" id="navCart" href="?cart=1"><span>Giỏ hàng</span><span class="cart-count" id="cartCount" aria-hidden="true">0</span></a>
     </nav>
   </header>
 
   <main>
+    <p id="cartStorageNotice" class="storage-notice" role="status" aria-live="polite" hidden></p>
+    <section id="cartPage" class="cart-page" aria-labelledby="cartTitle" hidden></section>
     <section id="productDetail" class="product-detail" aria-labelledby="productDetailTitle" hidden></section>
     <section class="hero" id="home">
       <div class="hero-copy">
@@ -258,7 +318,7 @@
       <div class="eyebrow">Let's say hello</div>
       <h2>Nàng cần Anni tư vấn?</h2>
       <p>Nhắn tin cho Shop Anni để hỏi mẫu, kiểm tra tình trạng sản phẩm và đặt hàng nhé.</p>
-      <a class="button" id="contactOrder" href="#" target="_blank" rel="noopener">Nhắn tin đặt hàng</a>
+      <a class="button" id="contactOrder" href="#" target="_blank" rel="noopener noreferrer">Nhắn Anni qua Messenger</a>
     </section>
   </main>
 
@@ -273,13 +333,13 @@
   <script>
     /*
       HƯỚNG DẪN CHỈNH SỬA:
-      1) Sửa đường dẫn Facebook của Shop Anni ở dòng messengerLink nếu cần.
+      1) Sửa đường dẫn Messenger của Shop Anni ở dòng messengerLink nếu cần.
       2) Sửa tên, mô tả, giá, danh mục và ảnh trong mảng products bên dưới.
       3) Giá ghi bằng số (đơn vị đồng); mỗi mẫu có thể có giá riêng.
       4) Ảnh đã tải cùng thư mục với index.html: ghi đúng tên file, kể cả đuôi .jpg/.png.
          Bạn cũng có thể dùng đường dẫn ảnh công khai đầy đủ.
     */
-    const messengerLink = "https://www.facebook.com/nhonhi.nhi0311/";
+    const messengerLink = "https://m.me/nhonhi.nhi0311";
 
     /*
       Mỗi sản phẩm có id riêng để tạo liên kết trang chi tiết.
@@ -287,13 +347,20 @@
       Sản phẩm mới có thể bỏ id để tạo tự động từ tên, nhưng nên đặt id cố định
       trước khi chia sẻ liên kết để việc đổi tên hoặc thêm sản phẩm không đổi link.
 
+      sku là mã bán hàng riêng của từng sản phẩm (AN001, AN002, AN003, AN004).
+      Bạn có thể sửa sku, nhưng hãy giữ mã duy nhất giữa các sản phẩm và giữ id ổn định.
+      Nếu chưa có sku, giỏ hàng sẽ dùng id làm mã sản phẩm để không bị thiếu mã.
+
       Mỗi mục variants có name, image, id (mã mẫu) và price.
+      Giữ id mẫu ổn định, không dùng trùng id trong cùng sản phẩm; không dùng lại mã của mẫu đã xóa.
+      Giỏ luôn ghi cả mã sản phẩm và mã mẫu. Đổi thứ tự mẫu không đổi món trong giỏ.
       Sửa price của từng mẫu để đặt giá riêng; nếu bỏ price, mẫu dùng giá sản phẩm.
-      KT01 và KT02 bên dưới đều có giá 30000 đồng như giá hiện tại của sản phẩm.
+      Giữa hai mẫu liên tiếp trong variants phải có dấu phẩy: }, rồi mới tới mẫu kế tiếp.
     */
     const products = [
       {
         id: "cot-toc-bunny-giang-sinh",
+        sku: "AN001",
         name: "Cột tóc Bunny Giáng Sinh",
         category: "Cột tóc",
         description: "Cột tóc thủ công xinh xắn.",
@@ -342,11 +409,12 @@
             name: "Cây kẹo",
             price: 33000,
             image: "O1CN01pyG77JRwatH2R3rs_!!2219017205741-0-cib.jpg"
-          },
+          }
         ]
       },
       {
         id: "kep-toc-bunny-giang-sinh",
+        sku: "AN002",
         name: "Kẹp tóc Bunny Giáng Sinh",
         category: "Kẹp tóc",
         description: "Kẹp tóc thủ công xinh xắn.",
@@ -356,6 +424,7 @@
       },
       {
         id: "kep-toc-giang-sinh",
+        sku: "AN003",
         name: "Kẹp tóc Giáng Sinh",
         category: "Kẹp tóc",
         description: "Giáng sinh thêm xinh",
@@ -365,6 +434,7 @@
       },
       {
         id: "bang-do-luoi-len",
+        sku: "AN004",
         name: "Băng đô họa tiết lưới len",
         category: "Băng đô",
         description: "Dễ phối, thanh lịch.",
@@ -399,18 +469,20 @@
     }
 
     function priceOf(product, variant) {
-      const rawPrice = variant && variant.price != null ? variant.price : product.price;
-      if (rawPrice === "" || rawPrice == null) return null;
+      // Bỏ thuộc tính price của mẫu để dùng giá sản phẩm; null hoặc chuỗi rỗng là cần báo giá.
+      const rawPrice = variant && Object.prototype.hasOwnProperty.call(variant, "price") ? variant.price : product.price;
+      if (rawPrice == null || (typeof rawPrice !== "number" && typeof rawPrice !== "string") || String(rawPrice).trim() === "") return null;
       const price = Number(rawPrice);
       return Number.isFinite(price) && price >= 0 ? price : null;
     }
 
     function priceRange(product, variants) {
       const prices = variants.map(variant => priceOf(product, variant)).filter(Number.isFinite);
-      if (!prices.length) return money(priceOf(product, null));
+      if (!prices.length) return "Liên hệ";
       const lowest = Math.min(...prices);
       const highest = Math.max(...prices);
-      return lowest === highest ? money(lowest) : money(lowest) + " – " + money(highest);
+      const range = lowest === highest ? money(lowest) : money(lowest) + " – " + money(highest);
+      return range + (prices.length < variants.length ? " · Có mẫu cần liên hệ" : "");
     }
 
     function selectionFor(product, variants) {
@@ -456,7 +528,6 @@
     const productIds = new WeakMap();
     const productById = new Map();
     const declaredProductIds = new Set(products.map(product => product.id == null ? "" : String(product.id).trim()).filter(Boolean));
-    let orderDialog = null;
 
     function slugFromName(name) {
       return String(name || "")
@@ -559,6 +630,292 @@
       return back;
     }
 
+    const MAX_CART_QUANTITY = 999;
+    // /Shop_Anni/ và /Shop_Anni/index.html cùng dùng một giỏ; website khác dùng khóa riêng.
+    const CART_STORAGE_KEY = "shop-anni:cart:v1:" + new URL(".", window.location.href).pathname;
+    let cartItems = [];
+    let cartUpdatedAt = 0;
+    let cartRevision = 0;
+    let storageMode = "local";
+    let repairNotice = "";
+    let cartView = null;
+    let memoryNavigation = false;
+
+    function cartUrl() {
+      const url = new URL(homeUrl());
+      url.searchParams.set("cart", "1");
+      return url.href;
+    }
+
+    function productCode(product) {
+      const code = product.sku == null ? "" : String(product.sku).trim();
+      return code || productIds.get(product);
+    }
+
+    function variantCode(variant) {
+      return variant && variant.id != null ? String(variant.id).trim() : "";
+    }
+
+    // Không lưu chỉ số mẫu: đổi thứ tự hoặc xóa mẫu sẽ không biến đơn thành mẫu khác.
+    // Mẫu không có id dùng tên + đường dẫn ảnh; trùng khóa thì yêu cầu chọn lại sau khi shop sửa mã.
+    function variantKey(product, variant) {
+      if (!variant) return null;
+      const variants = variantsFor(product);
+      const code = variantCode(variant);
+      if (code) return variants.filter(item => variantCode(item) === code).length === 1 ? "id:" + code : undefined;
+      const fingerprint = item => JSON.stringify([String(item.name || ""), String(item.image || "")]);
+      if (!variant.name && !variant.image) return undefined;
+      const key = fingerprint(variant);
+      return variants.filter(item => !variantCode(item) && fingerprint(item) === key).length === 1 ? "name-image:" + key : undefined;
+    }
+
+    function itemKey(item) {
+      return JSON.stringify([item.productId, item.variantKey]);
+    }
+
+    function resolveCartItem(item) {
+      const product = productById.get(item.productId);
+      if (!product) return null;
+      const variants = variantsFor(product);
+      let variant = null;
+      if (item.variantKey === null) {
+        if (variants.length) return null;
+      } else {
+        if (typeof item.variantKey !== "string") return null;
+        const matches = variants.filter(candidate => variantKey(product, candidate) === item.variantKey);
+        if (matches.length !== 1) return null;
+        variant = matches[0];
+      }
+      const price = priceOf(product, variant);
+      return {
+        ...item, product, variant, price,
+        variantName: variant ? nameOfVariant(variant, variants.indexOf(variant)) : "",
+        lineTotal: Number.isFinite(price) && Number.isFinite(price * item.quantity) ? price * item.quantity : null
+      };
+    }
+
+    function normalizeCart(items) {
+      const result = new Map();
+      let repaired = !Array.isArray(items);
+      (Array.isArray(items) ? items : []).forEach(raw => {
+        if (!raw || typeof raw !== "object" || typeof raw.productId !== "string"
+          || !Number.isInteger(raw.quantity) || raw.quantity < 1 || !Number.isFinite(raw.quantity)) {
+          repaired = true;
+          return;
+        }
+        const item = { productId: raw.productId, variantKey: raw.variantKey, quantity: Math.min(raw.quantity, MAX_CART_QUANTITY) };
+        if (!resolveCartItem(item)) { repaired = true; return; }
+        const key = itemKey(item);
+        if (result.has(key)) {
+          result.get(key).quantity = Math.min(MAX_CART_QUANTITY, result.get(key).quantity + item.quantity);
+          repaired = true;
+        } else result.set(key, item);
+        if (raw.quantity !== item.quantity) repaired = true;
+      });
+      return { items: Array.from(result.values()), repaired };
+    }
+
+    function readStore(name) {
+      try {
+        const raw = window[name].getItem(CART_STORAGE_KEY);
+        if (raw === null) return { available: true, exists: false, items: [], updatedAt: 0, repaired: false };
+        try {
+          const data = JSON.parse(raw);
+          if (!data || data.version !== 1 || !Array.isArray(data.items)) throw new Error("Invalid cart");
+          const normalized = normalizeCart(data.items);
+          const updatedAt = Number.isSafeInteger(data.updatedAt) && data.updatedAt >= 0 ? data.updatedAt : 0;
+          return { available: true, exists: true, ...normalized, updatedAt };
+        } catch {
+          return { available: true, exists: true, items: [], updatedAt: 0, repaired: true };
+        }
+      } catch {
+        return { available: false, exists: false, items: [], updatedAt: 0, repaired: false };
+      }
+    }
+
+    function latestStoredCart() {
+      const local = readStore("localStorage");
+      const session = readStore("sessionStorage");
+      let record = local;
+      let mode = local.available ? "local" : session.available ? "session" : "memory";
+      // Chỉ lưu sessionStorage khi localStorage không ghi được; ưu tiên bản mới hơn.
+      if (session.exists && (!local.exists || session.updatedAt > local.updatedAt)) {
+        record = session;
+        mode = "session";
+      }
+      if (storageMode === "memory" && cartUpdatedAt > record.updatedAt || !local.available && !session.available) {
+        return { items: cartItems.map(item => ({ ...item })), updatedAt: cartUpdatedAt, mode: "memory", repaired: false };
+      }
+      return { ...record, mode };
+    }
+
+    function persistCart() {
+      const payload = JSON.stringify({ version: 1, updatedAt: cartUpdatedAt, items: cartItems });
+      try {
+        window.localStorage.setItem(CART_STORAGE_KEY, payload);
+        storageMode = "local";
+        try { window.sessionStorage.removeItem(CART_STORAGE_KEY); } catch { /* Không ảnh hưởng bản đã lưu. */ }
+        return;
+      } catch { /* Trình duyệt có thể chặn lưu trữ hoặc đã hết dung lượng. */ }
+      try {
+        window.sessionStorage.setItem(CART_STORAGE_KEY, payload);
+        storageMode = "session";
+      } catch {
+        storageMode = "memory";
+      }
+    }
+
+    function setCartState(items, updatedAt) {
+      if (JSON.stringify(cartItems) !== JSON.stringify(items)) cartRevision += 1;
+      cartItems = items;
+      cartUpdatedAt = updatedAt;
+    }
+
+    function noteRepair(repaired) {
+      if (repaired) repairNotice = "Giỏ hàng đã bỏ mục không còn hợp lệ hoặc cập nhật số lượng chưa đúng. Bạn hãy kiểm tra lại các món trước khi sao chép đơn.";
+    }
+
+    function refreshCart() {
+      const stored = latestStoredCart();
+      storageMode = stored.mode;
+      noteRepair(stored.repaired);
+      setCartState(stored.items, stored.updatedAt);
+      updateCartUI();
+    }
+
+    // Đọc lại bản mới nhất trước mỗi thao tác để không ghi đè các món vừa thêm ở thẻ khác.
+    function mutateCart(change) {
+      const stored = latestStoredCart();
+      storageMode = stored.mode;
+      noteRepair(stored.repaired);
+      setCartState(stored.items, stored.updatedAt);
+      const next = cartItems.map(item => ({ ...item }));
+      const result = change(next);
+      const normalized = normalizeCart(next);
+      const changed = JSON.stringify(next) !== JSON.stringify(cartItems);
+      if (changed || stored.repaired) {
+        setCartState(normalized.items, Math.max(Date.now(), Math.min(cartUpdatedAt, Number.MAX_SAFE_INTEGER - 1) + 1));
+        persistCart();
+      }
+      updateCartUI();
+      return result;
+    }
+
+    function addToCart(product, variant, quantity) {
+      const reference = variantKey(product, variant);
+      if (reference === undefined) return { error: "Mẫu này chưa có mã riêng rõ ràng. Bạn hãy nhắn Anni để shop kiểm tra mã mẫu nhé." };
+      const item = { productId: productIds.get(product), variantKey: reference, quantity };
+      return mutateCart(items => {
+        const existing = items.find(entry => itemKey(entry) === itemKey(item));
+        if (!existing) { items.push(item); return { added: quantity }; }
+        const before = existing.quantity;
+        existing.quantity = Math.min(MAX_CART_QUANTITY, before + quantity);
+        return { added: existing.quantity - before };
+      });
+    }
+
+    function cartTotals() {
+      return cartItems.reduce((total, item) => {
+        const resolved = resolveCartItem(item);
+        total.quantity += item.quantity;
+        if (resolved && Number.isFinite(resolved.lineTotal)) total.knownTotal += resolved.lineTotal;
+        else total.unknownQuantity += item.quantity;
+        return total;
+      }, { quantity: 0, knownTotal: 0, unknownQuantity: 0 });
+    }
+
+    function orderMessage() {
+      if (!cartItems.length) return "";
+      const lines = ["Chào Shop Anni, mình muốn đặt các sản phẩm sau:", ""];
+      cartItems.forEach((item, index) => {
+        const line = resolveCartItem(item);
+        if (!line) return;
+        lines.push((index + 1) + ". " + line.product.name);
+        lines.push("Mã sản phẩm: " + productCode(line.product));
+        if (line.variant) lines.push("Mẫu: " + line.variantName + (variantCode(line.variant) ? " | Mã mẫu: " + variantCode(line.variant) : ""));
+        lines.push("Số lượng: " + line.quantity);
+        lines.push("Đơn giá: " + money(line.price));
+        lines.push("Thành tiền: " + (Number.isFinite(line.lineTotal) ? money(line.lineTotal) : "Chờ Anni báo giá"));
+        lines.push("");
+      });
+      const total = cartTotals();
+      lines.push("Tổng số lượng: " + total.quantity);
+      if (total.unknownQuantity) {
+        lines.push("Tạm tính tiền hàng: chờ Anni báo giá đầy đủ.");
+        lines.push("Tiền hàng đã có giá: " + money(total.knownTotal));
+        lines.push("Còn " + total.unknownQuantity + " sản phẩm cần báo giá.");
+      } else lines.push("Tạm tính tiền hàng: " + money(total.knownTotal));
+      lines.push("Phí vận chuyển: nhờ Anni xác nhận.");
+      lines.push("Nhờ Anni xác nhận sản phẩm, số lượng, tình trạng hàng và tổng tiền giúp mình nhé.");
+      return lines.join("\n");
+    }
+
+    function updateCartUI() {
+      const total = cartTotals();
+      document.getElementById("cartCount").textContent = String(total.quantity);
+      const nav = document.getElementById("navCart");
+      nav.href = cartUrl();
+      nav.setAttribute("aria-label", "Giỏ hàng, " + total.quantity + " sản phẩm");
+      const notice = document.getElementById("cartStorageNotice");
+      let storageNotice = "";
+      const needsNotice = cartItems.length || new URL(window.location.href).searchParams.get("cart") === "1";
+      if (needsNotice && storageMode === "session") storageNotice = "Giỏ hàng chỉ được lưu trong thẻ trình duyệt này. Hãy giữ thẻ đang mở đến khi gửi đơn cho Anni.";
+      if (needsNotice && storageMode === "memory") storageNotice = "Trình duyệt không lưu được giỏ hàng. Bạn vẫn có thể bấm Giỏ hàng để sao chép đơn trên trang đang mở; hãy sao chép trước khi tải lại hoặc đóng trang.";
+      notice.textContent = [storageNotice, repairNotice].filter(Boolean).join(" ");
+      notice.hidden = !notice.textContent;
+      if (cartView) renderCart();
+    }
+
+    function validQuantity(value) {
+      if (String(value).trim() === "") return null;
+      const quantity = Number(value);
+      return Number.isInteger(quantity) && quantity >= 1 && quantity <= MAX_CART_QUANTITY ? quantity : null;
+    }
+
+    function quantityControl(id, accessibleName, onChange, onInvalid) {
+      const group = element("div", "quantity-control");
+      const label = element("label", "quantity-label", "Số lượng");
+      label.htmlFor = id;
+      const controls = element("div", "quantity-stepper");
+      const minus = element("button", "quantity-button", "−");
+      const input = element("input", "quantity-input");
+      const plus = element("button", "quantity-button", "+");
+      minus.type = plus.type = "button";
+      minus.setAttribute("aria-label", "Giảm số lượng " + accessibleName);
+      plus.setAttribute("aria-label", "Tăng số lượng " + accessibleName);
+      minus.setAttribute("aria-controls", id);
+      plus.setAttribute("aria-controls", id);
+      input.id = id;
+      input.type = "number";
+      input.min = "1";
+      input.max = String(MAX_CART_QUANTITY);
+      input.step = "1";
+      input.inputMode = "numeric";
+      input.setAttribute("aria-label", "Số lượng " + accessibleName);
+      let value = 1;
+      function set(next) {
+        value = next;
+        input.value = String(next);
+        minus.disabled = next <= 1;
+        plus.disabled = next >= MAX_CART_QUANTITY;
+      }
+      function commit() {
+        const next = validQuantity(input.value);
+        if (next === null) { set(value); onInvalid(); return; }
+        onChange({ quantity: next });
+      }
+      minus.addEventListener("click", () => onChange({ delta: -1 }));
+      plus.addEventListener("click", () => onChange({ delta: 1 }));
+      input.addEventListener("change", commit);
+      input.addEventListener("keydown", event => {
+        if (event.key === "Enter") { event.preventDefault(); commit(); }
+      });
+      controls.append(minus, input, plus);
+      group.append(label, controls);
+      set(1);
+      return { group, input, minus, plus, set };
+    }
+
     function renderProductDetail(product) {
       const detail = document.getElementById("productDetail");
       detail.replaceChildren();
@@ -576,21 +933,36 @@
       if (product.tag) meta.append(element("span", "detail-tag", product.tag));
       const title = element("h1", "detail-title", product.name);
       title.id = "productDetailTitle";
+      const code = element("p", "detail-product-code", "Mã sản phẩm: " + productCode(product));
+      code.id = "detailProductCode";
       const price = element("strong", "detail-price");
       price.id = "detailPrice";
       price.setAttribute("aria-live", "polite");
       const priceBlock = element("div", "detail-price-block");
       priceBlock.append(element("span", "detail-price-label", "Giá"), price);
-      info.append(meta, title, element("p", "detail-description", product.description), priceBlock);
+      info.append(meta, title, code, element("p", "detail-description", product.description), priceBlock);
       const selectionLabel = element("p", "variant-selected");
       selectionLabel.id = "detailSelection";
       selectionLabel.setAttribute("aria-live", "polite");
       const selectedCode = element("p", "detail-selected-code");
       selectedCode.id = "detailVariantCode";
-      const orderButton = element("button", "button detail-order-button");
-      orderButton.id = "detailOrderButton";
-      orderButton.type = "button";
+      const addButton = element("button", "button detail-add-button", "Thêm vào giỏ hàng");
+      addButton.id = "detailAddButton";
+      addButton.type = "button";
+      const status = element("p", "detail-add-status");
+      status.id = "detailAddStatus";
+      status.setAttribute("role", "status");
+      status.setAttribute("aria-live", "polite");
+      const cartLink = element("a", "detail-cart-link", "Xem giỏ hàng →");
+      cartLink.id = "detailCartLink";
+      cartLink.href = cartUrl();
       const optionButtons = [];
+      let quantity = 1;
+      const stepper = quantityControl("detailQuantity", product.name, operation => {
+        quantity = operation.quantity === undefined ? Math.min(MAX_CART_QUANTITY, Math.max(1, quantity + operation.delta)) : operation.quantity;
+        stepper.set(quantity);
+      }, () => { status.textContent = "Số lượng phải là số nguyên từ 1 đến 999. Bạn hãy nhập lại nhé."; });
+      stepper.group.classList.add("detail-quantity");
 
       if (hasVariants) {
         const picker = element("fieldset", "detail-variants");
@@ -609,13 +981,11 @@
           check.setAttribute("aria-hidden", "true");
           thumb.frame.append(check);
           const copy = element("span", "variant-copy");
-          copy.append(
-            element("span", "variant-name", name),
-            element("span", "variant-price", money(priceOf(product, variant)))
-          );
+          copy.append(element("span", "variant-name", name), element("span", "variant-price", money(priceOf(product, variant))));
           button.append(thumb.frame, copy);
           button.addEventListener("click", () => {
             selectedVariants.set(product, variant);
+            status.textContent = "";
             updateDetail();
           });
           optionButtons.push(button);
@@ -623,41 +993,45 @@
         });
         picker.append(options, selectionLabel, selectedCode);
         info.append(picker);
-        orderButton.setAttribute("aria-describedby", selectionLabel.id);
+        addButton.setAttribute("aria-describedby", selectionLabel.id);
       }
 
       function updateDetail() {
         const selected = selectionFor(product, variants);
-        const canOrder = !hasVariants || Boolean(selected);
+        const canAdd = !hasVariants || Boolean(selected);
         const selectedName = selected ? nameOfVariant(selected, variants.indexOf(selected)) : "";
-        const hasId = selected && selected.id != null && String(selected.id) !== "";
         photo.set(selected ? selected.image : product.image, product.name + (selected ? " – " + selectedName : ""));
         caption.textContent = selected ? "Ảnh mẫu: " + selectedName : "Ảnh tổng quan sản phẩm";
         price.textContent = hasVariants && !selected ? priceRange(product, variants) : money(priceOf(product, selected));
-        orderButton.disabled = !canOrder;
-        orderButton.textContent = !canOrder ? "Chọn mẫu trước" : hasVariants ? "Đặt mẫu này" : "Đặt hàng";
-        orderButton.setAttribute(
-          "aria-label",
-          canOrder ? "Đặt " + product.name + (selected ? " – " + selectedName : "") : "Chọn mẫu trước khi đặt " + product.name
-        );
+        addButton.disabled = !canAdd;
+        addButton.setAttribute("aria-label", canAdd ? "Thêm " + product.name + (selected ? " – " + selectedName : "") + " vào giỏ hàng" : "Chọn mẫu trước khi thêm vào giỏ hàng");
         if (hasVariants) {
-          selectionLabel.textContent = selected ? "Đã chọn: " + selectedName : "Chọn một mẫu để xem ảnh và đặt hàng.";
+          selectionLabel.textContent = selected ? "Đã chọn: " + selectedName : "Chọn một mẫu trước khi thêm vào giỏ hàng.";
           selectionLabel.classList.toggle("is-selected", Boolean(selected));
-          selectedCode.textContent = hasId ? "Mã mẫu: " + selected.id : "";
-          selectedCode.hidden = !hasId;
-          optionButtons.forEach((button, index) => {
-            button.setAttribute("aria-pressed", String(variants[index] === selected));
-          });
+          selectedCode.textContent = variantCode(selected) ? "Mã mẫu: " + variantCode(selected) : "";
+          selectedCode.hidden = !variantCode(selected);
+          optionButtons.forEach((button, index) => button.setAttribute("aria-pressed", String(variants[index] === selected)));
         }
       }
 
-      orderButton.addEventListener("click", () => {
+      addButton.addEventListener("click", () => {
         const selected = selectionFor(product, variants);
         if (hasVariants && !selected) return;
-        if (!orderDialog) orderDialog = createOrderDialog();
-        orderDialog.show(product, selected, variants, orderButton);
+        const requested = validQuantity(stepper.input.value);
+        if (requested === null) {
+          status.textContent = "Số lượng phải là số nguyên từ 1 đến 999. Bạn hãy nhập lại nhé.";
+          stepper.input.focus({ preventScroll: true });
+          return;
+        }
+        quantity = requested;
+        stepper.set(quantity);
+        const result = addToCart(product, selected, quantity);
+        if (result.error) { status.textContent = result.error; return; }
+        const name = product.name + (selected ? " – " + nameOfVariant(selected, variants.indexOf(selected)) : "");
+        status.textContent = result.added ? "Đã thêm " + result.added + " × " + name + " vào giỏ hàng." : "Mẫu này đã đạt giới hạn 999 sản phẩm trong giỏ.";
+        if (result.added && result.added < quantity) status.textContent += " Giỏ giữ tối đa 999 sản phẩm cho mỗi mẫu.";
       });
-      info.append(orderButton, element("p", "detail-order-note", "Đặt hàng qua tin nhắn Facebook của Anni."));
+      info.append(stepper.group, addButton, element("p", "detail-cart-note", "Thêm những món bạn thích, rồi vào giỏ để sao chép đơn và gửi cho Anni qua Messenger."), status, cartLink);
       layout.append(gallery, info);
       detail.append(backToProducts(), layout);
       updateDetail();
@@ -670,152 +1044,282 @@
       const content = element("div", "detail-not-found");
       const title = element("h1", "", "Không tìm thấy sản phẩm");
       title.id = "productDetailTitle";
-      content.append(
-        title,
-        element("p", "", "Đường dẫn sản phẩm chưa đúng hoặc sản phẩm đã được thay đổi. Bạn có thể quay lại danh mục để chọn món khác."),
-        backToProducts("button button-outline")
-      );
+      content.append(title, element("p", "", "Đường dẫn sản phẩm chưa đúng hoặc sản phẩm đã được thay đổi. Bạn có thể quay lại danh mục để chọn món khác."), backToProducts("button button-outline"));
       detail.append(content);
     }
 
-    function initializePage() {
-      // Các liên kết menu trở về trang chủ, không giữ ?product= của trang hiện tại.
+    function makeCartView() {
+      const page = document.getElementById("cartPage");
+      const back = backToProducts();
+      back.textContent = "← Tiếp tục mua sắm";
+      const title = element("h1", "cart-heading", "Giỏ hàng của bạn");
+      title.id = "cartTitle";
+      title.tabIndex = -1;
+      const intro = element("p", "cart-intro", "Chọn số lượng, sao chép đơn hàng rồi mở Messenger để dán và gửi cho Anni.");
+      const status = element("p", "cart-update-status");
+      status.id = "cartStatus";
+      status.setAttribute("role", "status");
+      status.setAttribute("aria-live", "polite");
+      const empty = element("div", "cart-empty");
+      empty.id = "cartEmpty";
+      const emptyLink = backToProducts("button");
+      emptyLink.id = "cartEmptyLink";
+      emptyLink.textContent = "Chọn sản phẩm";
+      empty.append(element("h2", "", "Giỏ hàng đang trống"), element("p", "", "Chọn sản phẩm, chọn mẫu nếu có rồi bấm “Thêm vào giỏ hàng”. Bạn có thể thêm nhiều món trước khi sao chép đơn để gửi Anni."), emptyLink);
+      const layout = element("div", "cart-layout");
+      const list = element("div", "cart-items");
+      list.id = "cartItems";
+      list.setAttribute("aria-label", "Sản phẩm trong giỏ hàng");
+      const summary = element("aside", "cart-summary");
+      summary.setAttribute("aria-labelledby", "cartSummaryTitle");
+      const summaryTitle = element("h2", "", "Đơn hàng của bạn");
+      summaryTitle.id = "cartSummaryTitle";
+      const totals = element("dl", "cart-totals");
+      const units = element("dd");
+      units.id = "cartUnitCount";
+      const subtotal = element("dd", "cart-subtotal");
+      subtotal.id = "cartSubtotal";
+      totals.append(element("dt", "", "Tổng số lượng"), units, element("dt", "", "Tạm tính tiền hàng"), subtotal);
+      const quoteNote = element("p", "cart-quote-note");
+      quoteNote.id = "cartQuoteNote";
+      const note = element("p", "cart-summary-note", "Chưa gồm phí vận chuyển. Anni sẽ xác nhận tình trạng hàng, giá và tổng tiền khi nhận tin nhắn.");
+      const label = element("label", "cart-message-label", "Nội dung gửi shop");
+      label.htmlFor = "cartMessage";
+      const message = element("textarea", "cart-message");
+      message.id = "cartMessage";
+      message.readOnly = true;
+      message.rows = 10;
+      message.spellcheck = false;
+      const copy = element("button", "button", "Sao chép đơn hàng");
+      copy.id = "copyCartButton";
+      copy.type = "button";
+      const messenger = element("a", "button button-outline", "Mở Messenger để nhắn");
+      messenger.id = "cartMessengerLink";
+      messenger.href = messengerLink;
+      messenger.target = "_blank";
+      messenger.rel = "noopener noreferrer";
+      const actions = element("div", "cart-actions");
+      actions.append(copy, messenger);
+      const feedback = element("p", "cart-feedback");
+      feedback.id = "cartFeedback";
+      feedback.setAttribute("role", "status");
+      feedback.setAttribute("aria-live", "polite");
+      const hint = element("p", "cart-paste-hint", "Sau khi sao chép, bạn tự dán nội dung vào cuộc trò chuyện Messenger và bấm gửi cho Anni.");
+      summary.append(summaryTitle, totals, quoteNote, note, label, message, actions, feedback, hint);
+      layout.append(list, summary);
+      page.append(back, title, intro, status, empty, layout);
+      cartView = { page, title, status, empty, emptyLink, layout, list, units, subtotal, quoteNote, message, copy, feedback, rows: new Map(), nextRowId: 0, busy: false, renderedRevision: -1, lastCopied: null };
+      copy.addEventListener("click", copyCartOrder);
+      return cartView;
+    }
+
+    function createCartRow(item) {
+      const key = itemKey(item);
+      const resolved = resolveCartItem(item);
+      const row = element("article", "cart-item");
+      row.dataset.productId = item.productId;
+      row.dataset.variantKey = item.variantKey === null ? "" : item.variantKey;
+      row.dataset.cartKey = key;
+      const photo = imageFrame("cart-image");
+      photo.set(resolved.variant ? resolved.variant.image : resolved.product.image, resolved.product.name + (resolved.variant ? " – " + resolved.variantName : ""));
+      const name = element("h3", "cart-item-name");
+      const link = element("a", "", resolved.product.name);
+      link.href = productUrl(resolved.product);
+      name.append(link);
+      const variant = element("p", "cart-item-variant", resolved.variant ? "Mẫu: " + resolved.variantName : "");
+      variant.hidden = !resolved.variant;
+      const code = element("p", "cart-item-code", "Mã sản phẩm: " + productCode(resolved.product));
+      const variantId = element("p", "cart-item-code", variantCode(resolved.variant) ? "Mã mẫu: " + variantCode(resolved.variant) : "");
+      variantId.hidden = !variantCode(resolved.variant);
+      const unitPrice = element("p", "cart-unit-price");
+      const info = element("div", "cart-item-info");
+      info.append(name, variant, code, variantId, unitPrice);
+      const actions = element("div", "cart-row-actions");
+      const control = quantityControl("cart-quantity-" + (++cartView.nextRowId), resolved.product.name + (resolved.variant ? " – " + resolved.variantName : ""), operation => changeCartQuantity(key, operation), () => {
+        cartView.status.textContent = "Số lượng phải là số nguyên từ 1 đến 999. Giỏ hàng vẫn giữ số lượng trước đó.";
+      });
+      control.group.classList.add("cart-quantity");
+      control.input.classList.add("cart-quantity-input");
+      control.minus.dataset.cartAction = "decrease";
+      control.plus.dataset.cartAction = "increase";
+      const lineTotal = element("p", "cart-line-total");
+      const amount = element("strong");
+      lineTotal.append(element("span", "", "Thành tiền"), amount);
+      const remove = element("button", "cart-item-remove", "Xóa");
+      remove.type = "button";
+      remove.dataset.cartAction = "remove";
+      remove.setAttribute("aria-label", "Xóa " + resolved.product.name + (resolved.variant ? " – " + resolved.variantName : "") + " khỏi giỏ hàng");
+      remove.addEventListener("click", () => {
+        mutateCart(items => {
+          const index = items.findIndex(entry => itemKey(entry) === key);
+          if (index !== -1) items.splice(index, 1);
+        });
+        cartView.status.textContent = "Đã xóa sản phẩm khỏi giỏ hàng.";
+      });
+      actions.append(control.group, lineTotal, remove);
+      row.append(photo.frame, info, actions);
+      return { row, control, unitPrice, amount, remove };
+    }
+
+    function changeCartQuantity(key, operation) {
+      const result = mutateCart(items => {
+        const item = items.find(entry => itemKey(entry) === key);
+        if (!item) return false;
+        item.quantity = operation.quantity === undefined ? Math.max(1, Math.min(MAX_CART_QUANTITY, item.quantity + operation.delta)) : operation.quantity;
+        return true;
+      });
+      cartView.status.textContent = result ? "Đã cập nhật số lượng trong giỏ hàng." : "Sản phẩm này đã được xóa ở thẻ khác. Giỏ hàng đã cập nhật theo bản mới nhất.";
+    }
+
+    function renderCart() {
+      const view = cartView;
+      if (!view) return;
+      const active = document.activeElement;
+      const activeRow = active && active.closest ? active.closest(".cart-item") : null;
+      const previousKeys = Array.from(view.rows.keys());
+      const activeKey = activeRow ? activeRow.dataset.cartKey : null;
+      const activeIndex = activeKey ? previousKeys.indexOf(activeKey) : -1;
+      const present = new Set(cartItems.map(itemKey));
+      for (const [key, existing] of view.rows) {
+        if (!present.has(key)) { existing.row.remove(); view.rows.delete(key); }
+      }
+      cartItems.forEach((item, index) => {
+        const key = itemKey(item);
+        let existing = view.rows.get(key);
+        if (!existing) { existing = createCartRow(item); view.rows.set(key, existing); }
+        if (view.list.children[index] !== existing.row) view.list.insertBefore(existing.row, view.list.children[index] || null);
+        const resolved = resolveCartItem(item);
+        existing.control.set(item.quantity);
+        existing.unitPrice.textContent = "Đơn giá: " + money(resolved.price);
+        existing.amount.textContent = Number.isFinite(resolved.lineTotal) ? money(resolved.lineTotal) : "Chờ báo giá";
+      });
+      const total = cartTotals();
+      const empty = cartItems.length === 0;
+      view.empty.hidden = !empty;
+      view.layout.hidden = empty;
+      view.units.textContent = String(total.quantity);
+      view.subtotal.textContent = total.unknownQuantity ? "Chờ báo giá" : money(total.knownTotal);
+      view.quoteNote.textContent = total.unknownQuantity ? "Tiền hàng đã có giá: " + money(total.knownTotal) + ". Còn " + total.unknownQuantity + " sản phẩm cần Anni báo giá." : "";
+      view.quoteNote.hidden = !total.unknownQuantity;
+      view.message.value = orderMessage();
+      view.copy.disabled = empty || view.busy;
+      if (view.renderedRevision !== cartRevision) {
+        view.copy.textContent = view.busy ? "Đang sao chép…" : "Sao chép đơn hàng";
+        if (view.lastCopied !== null) view.feedback.textContent = "Nội dung đơn đã thay đổi. Hãy sao chép lại trước khi gửi qua Messenger.";
+      }
+      view.renderedRevision = cartRevision;
+      if (activeKey && !present.has(activeKey)) {
+        const nextItem = cartItems[Math.min(Math.max(activeIndex, 0), cartItems.length - 1)];
+        const target = nextItem ? view.rows.get(itemKey(nextItem)).control.input : view.emptyLink;
+        target.focus({ preventScroll: true });
+      }
+    }
+
+    async function copyCartOrder() {
+      refreshCart();
+      const view = cartView;
+      if (!view || !cartItems.length || view.busy) return;
+      const revision = cartRevision;
+      const content = view.message.value;
+      view.busy = true;
+      view.copy.disabled = true;
+      view.copy.textContent = "Đang sao chép…";
+      view.feedback.textContent = "";
+      try {
+        if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(content);
+        if (revision !== cartRevision || content !== view.message.value) {
+          view.feedback.textContent = "Giỏ hàng đã thay đổi trong lúc sao chép. Hãy bấm “Sao chép đơn hàng” lại để lấy nội dung mới.";
+          return;
+        }
+        view.lastCopied = content;
+        view.feedback.textContent = "Đã sao chép đơn hàng. Mở Messenger, dán nội dung vào cuộc trò chuyện rồi bấm gửi cho Anni.";
+      } catch {
+        if (revision !== cartRevision || content !== view.message.value) {
+          view.feedback.textContent = "Giỏ hàng đã thay đổi. Hãy bấm “Sao chép đơn hàng” lại để chọn nội dung mới.";
+          return;
+        }
+        view.message.focus({ preventScroll: true });
+        view.message.select();
+        view.message.setSelectionRange(0, content.length);
+        view.feedback.textContent = "Nội dung đã được chọn. Nhấn Ctrl+C (Windows), ⌘C (Mac), hoặc chạm và giữ để sao chép; sau đó mở Messenger, dán nội dung và bấm gửi.";
+      } finally {
+        view.busy = false;
+        view.copy.disabled = cartItems.length === 0;
+        view.copy.textContent = "Sao chép đơn hàng";
+      }
+    }
+
+    function renderPage() {
       document.querySelectorAll('header a[href^="#"],footer a[href^="#"],.hero-actions a[href^="#"]').forEach(link => {
         link.href = homeUrl(link.getAttribute("href"));
       });
-      document.getElementById("contactOrder").href = messengerLink;
-      document.getElementById("year").textContent = new Date().getFullYear();
       const route = new URL(window.location.href).searchParams;
-      const isProductPage = route.has("product");
+      const isCartPage = route.get("cart") === "1" && route.getAll("cart").length === 1;
+      const isProductPage = !isCartPage && route.has("product");
       document.body.classList.toggle("product-detail-page", isProductPage);
-      ["home", "products", "about", "contact"].forEach(id => {
-        document.getElementById(id).hidden = isProductPage;
-      });
+      document.body.classList.toggle("cart-page-active", isCartPage);
+      ["home", "products", "about", "contact"].forEach(id => { document.getElementById(id).hidden = isCartPage || isProductPage; });
       document.getElementById("productDetail").hidden = !isProductPage;
-      if (isProductPage) {
-        // Tham số rỗng, lặp hoặc ID không tồn tại đều hiện trang không tìm thấy.
+      document.getElementById("cartPage").hidden = !isCartPage;
+      const nav = document.getElementById("navCart");
+      if (isCartPage) nav.setAttribute("aria-current", "page");
+      else nav.removeAttribute("aria-current");
+      if (isCartPage) {
+        document.title = "Giỏ hàng | Shop Anni";
+        if (!cartView) makeCartView();
+        renderCart();
+      } else if (isProductPage) {
         const ids = route.getAll("product");
         const product = ids.length === 1 ? productById.get(ids[0]) : null;
         if (product) renderProductDetail(product);
         else renderProductNotFound();
       } else {
+        document.title = "Shop Anni | Korean Hair Accessories";
         renderFilters();
         renderProducts();
       }
+      updateCartUI();
     }
 
-    function createOrderDialog() {
-      const dialog = element("dialog", "order-dialog");
-      dialog.id = "orderDialog";
-      dialog.setAttribute("aria-labelledby", "orderDialogTitle");
-      dialog.setAttribute("aria-describedby", "orderDialogHint");
-      const heading = element("h2", "", "Thông tin đặt hàng");
-      heading.id = "orderDialogTitle";
-      const closeButton = element("button", "order-close", "Đóng ×");
-      closeButton.type = "button";
-      closeButton.setAttribute("aria-label", "Đóng thông tin đặt hàng");
-      closeButton.autofocus = true;
-      const header = element("div", "order-dialog-header");
-      header.append(heading, closeButton);
-      const photo = imageFrame("order-image", false);
-      const productName = element("h3", "order-product-name");
-      const variantName = element("p", "order-variant-name");
-      const variantId = element("p", "order-variant-id");
-      const orderPrice = element("strong", "order-price");
-      const summaryCopy = element("div", "order-summary-copy");
-      summaryCopy.append(productName, variantName, variantId, orderPrice);
-      const summary = element("div", "order-summary");
-      summary.append(photo.frame, summaryCopy);
-      const hint = element("p", "order-hint", "Sao chép nội dung bên dưới, mở Facebook rồi dán vào tin nhắn gửi Anni.");
-      hint.id = "orderDialogHint";
-      const label = element("label", "order-message-label", "Nội dung gửi shop");
-      label.htmlFor = "orderMessage";
-      const message = element("textarea", "order-message");
-      message.id = "orderMessage";
-      message.readOnly = true;
-      message.rows = 6;
-      message.spellcheck = false;
-      const copyButton = element("button", "button", "Sao chép nội dung");
-      copyButton.type = "button";
-      const facebookLink = element("a", "button button-outline", "Mở Facebook để gửi");
-      facebookLink.href = messengerLink;
-      facebookLink.target = "_blank";
-      facebookLink.rel = "noopener noreferrer";
-      const actions = element("div", "order-actions");
-      actions.append(copyButton, facebookLink);
-      const feedback = element("p", "order-feedback");
-      feedback.setAttribute("role", "status");
-      feedback.setAttribute("aria-live", "polite");
-      dialog.append(header, summary, hint, label, message, actions, feedback);
-      document.body.append(dialog);
-      let opener = null;
-      let orderVersion = 0;
+    function initializePage() {
+      document.getElementById("contactOrder").href = messengerLink;
+      document.getElementById("year").textContent = new Date().getFullYear();
+      refreshCart();
+      renderPage();
+    }
 
-      closeButton.addEventListener("click", () => dialog.close());
-      dialog.addEventListener("close", () => {
-        orderVersion += 1;
-        document.body.classList.remove("order-dialog-open");
-        if (opener && opener.isConnected) opener.focus({ preventScroll: true });
-      });
-      dialog.addEventListener("click", event => {
-        if (event.target !== dialog) return;
-        const bounds = dialog.getBoundingClientRect();
-        const outside = event.clientX < bounds.left || event.clientX > bounds.right
-          || event.clientY < bounds.top || event.clientY > bounds.bottom;
-        if (outside) dialog.close();
-      });
-      copyButton.addEventListener("click", async () => {
-        const version = orderVersion;
-        copyButton.disabled = true;
-        try {
-          if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
-          await navigator.clipboard.writeText(message.value);
-          if (version !== orderVersion || !dialog.open) return;
-          copyButton.textContent = "Đã sao chép";
-          feedback.textContent = "Đã sao chép. Mở Facebook rồi dán nội dung vào tin nhắn để gửi cho Anni.";
-        } catch {
-          if (version !== orderVersion || !dialog.open) return;
-          message.focus();
-          message.select();
-          message.setSelectionRange(0, message.value.length);
-          feedback.textContent = "Nội dung đã được chọn. Nhấn Ctrl+C (Windows), ⌘C (Mac), hoặc chạm và giữ để sao chép; sau đó dán vào Facebook.";
-        } finally {
-          if (version === orderVersion) copyButton.disabled = false;
-        }
-      });
-
-      function show(product, selected, variants, trigger) {
-        opener = trigger;
-        orderVersion += 1;
-        const selectedName = selected ? nameOfVariant(selected, variants.indexOf(selected)) : "";
-        const hasId = selected && selected.id !== undefined && selected.id !== null && String(selected.id) !== "";
-        productName.textContent = product.name;
-        variantName.textContent = selected ? "Mẫu: " + selectedName : "";
-        variantName.hidden = !selected;
-        variantId.textContent = hasId ? "Mã mẫu: " + selected.id : "";
-        variantId.hidden = !hasId;
-        orderPrice.textContent = money(priceOf(product, selected));
-        photo.set(selected ? selected.image : product.image, product.name + (selected ? " – " + selectedName : ""));
-        const lines = [
-          "Chào Shop Anni, mình muốn hỏi và đặt:",
-          "Sản phẩm: " + product.name
-        ];
-        if (selected) lines.push("Mẫu: " + selectedName);
-        if (hasId) lines.push("Mã mẫu: " + selected.id);
-        lines.push("Giá: " + money(priceOf(product, selected)));
-        lines.push("Shop kiểm tra giúp mình còn hàng không nhé.");
-        message.value = lines.join("\n");
-        feedback.textContent = "";
-        copyButton.textContent = "Sao chép nội dung";
-        copyButton.disabled = false;
-        document.body.classList.add("order-dialog-open");
-        dialog.showModal();
+    window.addEventListener("storage", event => {
+      if (event.key !== CART_STORAGE_KEY && event.key !== null) return;
+      if (storageMode === "memory") return;
+      // Nếu giỏ ở localStorage bị xóa, cũng bỏ bản dự phòng cũ trong thẻ này.
+      if (event.newValue === null) {
+        try { window.sessionStorage.removeItem(CART_STORAGE_KEY); } catch { /* Có thể bị chặn. */ }
       }
+      refreshCart();
+      if (cartView) cartView.status.textContent = "Giỏ hàng đã cập nhật theo thay đổi ở thẻ khác.";
+    });
+    window.addEventListener("pageshow", refreshCart);
+    window.addEventListener("popstate", () => { if (memoryNavigation) { refreshCart(); renderPage(); } });
 
-      return { show };
-    }
+    // Chỉ khi cả hai bộ nhớ đều bị chặn: giữ chuyển trang nội bộ trong tài liệu đang mở.
+    // Bình thường tất cả liên kết vẫn là liên kết HTML cùng đường dẫn ?cart=1 / ?product=….
+    document.addEventListener("click", event => {
+      if (storageMode !== "memory" || !cartItems.length || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest && event.target.closest("a[href]");
+      if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
+      const url = new URL(link.href, window.location.href);
+      if (url.origin !== window.location.origin || url.pathname !== window.location.pathname) return;
+      try { window.history.pushState({}, "", url.href); } catch { return; }
+      event.preventDefault();
+      memoryNavigation = true;
+      renderPage();
+      const target = url.hash ? document.getElementById(url.hash.slice(1)) : document.querySelector("main h1");
+      if (target && typeof target.scrollIntoView === "function") target.scrollIntoView({ block: "start" });
+    });
 
     initializePage();
+
   </script>
 </body>
 </html>
